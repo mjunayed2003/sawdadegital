@@ -32,14 +32,14 @@ export function AgencyTeamSection({ language }: { language: Language }) {
       name: language === 'bn' ? 'মোঃ খাইরুল বাশার' : 'Md Khairul Bashar',
       role: language === 'bn' ? 'প্রতিষ্ঠাতা ও সিইও' : 'Founder & CEO',
       initials: 'KB',
-      image: '/team-member/MdKhairulBashar1.jpeg',
-      objectPosition: '',
+      image: '/team-member/MdKhairulBashar4.jpg',
+      objectPosition: 'object-[55%_12%]',
+      avatarGradient: 'from-[#c9cdd3] via-[#c7cbd1] to-[#babec5]',
       tag: language === 'bn' ? 'এক্সিকিউটিভ লিড' : 'Executive Lead',
       accentColor: 'from-amber-500 to-orange-600',
       tagColor: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/40',
       glowColor: 'group-hover:border-amber-500/40 group-hover:shadow-amber-500/10',
       badgeIcon: <FaCrown className="w-3.5 h-3.5 text-amber-500" />,
-      avatarGradient: 'from-amber-400 via-orange-500 to-amber-600',
       description:
         language === 'bn'
           ? 'দূরদর্শী নেতৃত্বের মাধ্যমে ডিজিটাল কৌশল, ব্যবসায়িক প্রবৃদ্ধি এবং ব্র্যান্ড ট্রান্সফর্মেশন পরিচালনা।'
@@ -52,8 +52,8 @@ export function AgencyTeamSection({ language }: { language: Language }) {
           ? 'হেড অব এআই ইঞ্জিনিয়ারিং ও সফটওয়্যার ইঞ্জিনিয়ার'
           : 'Head of AI Engineering & Software Engineer',
       initials: 'MJ',
-      image: '/team-member/junayed.jpeg',
-      objectPosition: 'object-[center_15%] scale-[1]',
+      image: '/team-member/MdJunayed.jpg',
+      objectPosition: 'object-[50%_14%]',
       tag: language === 'bn' ? 'ওয়েব ও টেকনোলজি' : 'Web & Technology',
       accentColor: 'from-blue-500 to-indigo-600',
       tagColor: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/40',
@@ -172,14 +172,14 @@ export function AgencyTeamSection({ language }: { language: Language }) {
               className={`absolute -top-16 -right-16 w-36 h-36 bg-gradient-to-br ${member.accentColor} rounded-full blur-3xl opacity-10 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none`}
             />
 
-            <div className="w-full flex items-center justify-between mb-3">
+            <div className="w-full flex items-center justify-between gap-2 mb-3">
               <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border ${member.tagColor}`}
+                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase border ${member.tagColor}`}
               >
                 {member.badgeIcon}
                 {member.tag}
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Active" />
+              <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" title="Active" />
             </div>
 
             <div className="relative mb-3">
@@ -206,13 +206,13 @@ export function AgencyTeamSection({ language }: { language: Language }) {
 
             <div className="flex-1 flex flex-col justify-between w-full">
               <div>
-                <h2 className="text-xl font-bold text-[#0f172a] dark:text-white mb-1.5 group-hover:text-[#9D224D] transition-colors duration-300 min-h-[56px] flex items-center justify-center text-center">
+                <h2 className="text-lg sm:text-xl font-bold text-[#0f172a] dark:text-white mb-1.5 group-hover:text-[#9D224D] transition-colors duration-300 sm:min-h-[56px] flex items-center justify-center text-center">
                   {member.name}
                 </h2>
-                <p className="text-xs font-semibold text-[#9D224D] mb-1 min-h-[32px] flex items-center justify-center text-center">
+                <p className="text-xs font-semibold text-[#9D224D] mb-1.5 sm:mb-1 sm:min-h-[32px] flex items-center justify-center text-center">
                   {member.role}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mb-3 min-h-[64px] flex items-center justify-center text-center">
+                <p className="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mb-3 sm:min-h-[64px] flex items-center justify-center text-center">
                   {member.description}
                 </p>
               </div>
@@ -411,7 +411,7 @@ export function AgencyFeaturesBanner({ language }: { language: Language }) {
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
-      <div className="bg-white dark:bg-[#1a1a1a] rounded-[2.5rem] p-10 md:p-16 border border-slate-200/80 dark:border-white/10 shadow-xl">
+      <div className="bg-white dark:bg-[#1a1a1a] rounded-3xl md:rounded-[2.5rem] p-6 sm:p-10 md:p-16 border border-slate-200/80 dark:border-white/10 shadow-xl">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-black text-[#0f172a] dark:text-white mb-4">
             {language === 'bn' ? 'কেন আমরা অন্যদের চেয়ে আলাদা?' : 'Built for ambitious teams'}

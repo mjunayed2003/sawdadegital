@@ -41,13 +41,13 @@ export default function ProjectsFilterGrid({
   return (
     <>
       <div className="flex justify-center mb-12 px-4">
-        <div className="flex flex-wrap items-center justify-center gap-2 bg-white/70 dark:bg-white/5 backdrop-blur-sm p-2 rounded-full border border-slate-200/80 dark:border-white/10 shadow-sm">
+        <div className="flex flex-wrap items-center justify-center gap-2 bg-white/70 dark:bg-white/5 backdrop-blur-sm p-1.5 sm:p-2 rounded-2xl sm:rounded-full border border-slate-200/80 dark:border-white/10 shadow-sm">
           {filters.map((filter) => (
             <button
               type="button"
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
-              className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 cursor-pointer ${
+              className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
                 activeFilter === filter.id
                   ? 'bg-[#9D224D] text-white shadow-md'
                   : 'bg-transparent text-slate-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white'

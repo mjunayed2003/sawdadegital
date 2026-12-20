@@ -4,6 +4,7 @@ import Logo from '@/components/layout/Logo';
 import ScrollToTopButton from '@/components/layout/ScrollToTopButton';
 import ProtectedEmail from '@/components/ui/ProtectedEmail';
 import { getTranslator, type Language } from '@/lib/i18n';
+import { SITE_LOCATION } from '@/lib/siteConfig';
 import {
   FaFacebookF,
   FaLinkedinIn,
@@ -54,7 +55,7 @@ export default function Footer({ language }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-sawda-dark-band text-white pt-12 pb-28 md:pt-16 md:pb-32 font-sans">
+    <footer className="relative overflow-hidden bg-sawda-dark-band text-white pt-12 md:pt-16 footer-safe-bottom font-sans">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px shimmer-border" />
       <div className="pointer-events-none absolute inset-0 bg-eng-grid-42 opacity-[0.08]" />
 
@@ -155,14 +156,19 @@ export default function Footer({ language }: FooterProps) {
                   <ProtectedEmail accentAt={true} className="text-white/85 hover:text-[#FCE7F3] transition-colors" />
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.06] text-[#F472B6] mt-0.5">
+                <a
+                  href={SITE_LOCATION.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="flex items-start gap-3 transition-colors hover:text-[#FCE7F3] group"
+                >
+                  <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.06] text-[#F472B6] mt-0.5 transition-colors group-hover:border-[#F472B6]/50">
                     <FaLocationDot className="w-3.5 h-3.5" />
                   </span>
-                  <address className="not-italic text-xs leading-5 text-white/70">
-                    Saidpur, Nilphamari, Rangpur Division, Bangladesh
+                  <address className="not-italic text-xs leading-5 text-white/70 group-hover:text-white/95 transition-colors">
+                    {language === 'bn' ? SITE_LOCATION.addressBn : SITE_LOCATION.addressEn}
                   </address>
-                </div>
+                </a>
               </div>
             </div>
 

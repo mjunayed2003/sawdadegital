@@ -87,19 +87,19 @@ export default function Hero({ language }: HeroProps) {
       <div className="pointer-events-none absolute top-1/4 -right-24 h-96 w-96 rounded-full bg-[#9D224D]/45 blur-3xl spotlight-drift-slow" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-[1fr_0.95fr] lg:min-h-[calc(100vh-2rem)] pt-24 pb-16 sm:pt-28 lg:py-24">
+        <div className="grid items-center gap-8 sm:gap-10 md:gap-12 lg:grid-cols-[1fr_0.95fr] lg:min-h-[calc(100vh-2rem)] pt-20 pb-12 sm:pt-28 sm:pb-16 lg:py-24">
           {/* Left Column */}
-          <div className="max-w-2xl animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-white/90 backdrop-blur-md">
-              <LuLayers className="w-3.5 h-3.5 text-[#F472B6]" />
-              <span>
+          <div className="max-w-2xl min-w-0 animate-fade-up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] min-[380px]:text-[11px] sm:text-xs font-semibold text-white/90 backdrop-blur-md max-w-full">
+              <LuLayers className="w-3.5 h-3.5 shrink-0 text-[#F472B6]" />
+              <span className="truncate">
                 {language === 'bn'
                   ? 'ওয়েব ও অ্যাপ • ডিজিটাল মার্কেটিং • এসইও ও ব্র্যান্ডিং'
                   : 'Web & Apps • Digital Marketing • SEO & Brand Systems'}
               </span>
             </div>
 
-            <h1 className="mt-6 font-heading text-[2.2rem] sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.02em] text-white">
+            <h1 className="mt-5 sm:mt-6 font-heading text-[1.95rem] min-[380px]:text-[2.2rem] sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-[-0.02em] text-white">
               {t('unlockYour')} {t('brands')}{' '}
               <span className="bg-gradient-to-r from-[#FCE7F3] via-[#F9A8D4] to-[#F472B6] bg-clip-text text-transparent">
                 {t('potential')}

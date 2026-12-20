@@ -76,13 +76,13 @@ export default async function ProjectsPage() {
         <div className="absolute inset-0 top-0 h-[60vh] z-0 opacity-40 pointer-events-none bg-grid-dots-light" />
 
         {/* Header Section */}
-        <div className="relative z-10 pt-20 pb-8">
+        <div className="relative z-10 pt-12 sm:pt-20 pb-6 sm:pb-8">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
-            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-6 uppercase shadow-sm">
+            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-5 sm:mb-6 uppercase shadow-sm">
               <LuBriefcase className="w-3.5 h-3.5 mr-2 text-[#9D224D]" />{' '}
               {language === 'bn' ? 'নির্বাচিত প্রজেক্টস' : 'SELECTED WORK'}
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0f172a] dark:text-white tracking-tight mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0f172a] dark:text-white tracking-tight mb-5 sm:mb-6">
               {language === 'bn'
                 ? 'আমাদের সফল প্রজেক্ট ও পোর্টফোলিও'
                 : "Recent projects we're proud of."}
@@ -104,7 +104,7 @@ export default async function ProjectsPage() {
 
         {/* Featured Case Study (SSR) */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
-          <div className="max-w-5xl mx-auto bg-white dark:bg-[#1a1a1a] rounded-[2.5rem] p-10 md:p-16 shadow-2xl border border-slate-100 dark:border-white/10">
+          <div className="max-w-5xl mx-auto bg-white dark:bg-[#1a1a1a] rounded-3xl md:rounded-[2.5rem] p-6 sm:p-10 md:p-16 shadow-2xl border border-slate-100 dark:border-white/10">
             <div className="inline-block px-4 py-1.5 rounded-full bg-[#9D224D]/10 text-[#9D224D] text-xs font-bold tracking-widest mb-8 uppercase">
               {language === 'bn' ? 'কেস স্টাডি বিশ্লেষণ' : 'FEATURED CASE STUDY'}
             </div>

@@ -157,12 +157,12 @@ export default async function ServicesHubPage() {
         <Navbar language={language} />
 
         <main className="relative pb-32">
-          <div className="relative z-10 pt-20 pb-16 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
-            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-6 uppercase shadow-sm">
+          <div className="relative z-10 pt-12 sm:pt-20 pb-10 sm:pb-16 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
+            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-5 sm:mb-6 uppercase shadow-sm">
               <LuZap className="w-3.5 h-3.5 text-[#9D224D] mr-2" />{' '}
               {language === 'bn' ? 'পূর্ণাঙ্গ ডিজিটাল সক্ষমতা' : 'FULL-SERVICE CAPABILITIES'}
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-[#0f172a] dark:text-white tracking-tight mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0f172a] dark:text-white tracking-tight mb-5 sm:mb-6">
               {language === 'bn'
                 ? 'আধুনিক ব্র্যান্ডের জন্য ডিজিটাল সাফল্যের ইঞ্জিনিয়ারিং'
                 : 'Engineering Digital Success For Modern Brands'}
@@ -180,7 +180,7 @@ export default async function ServicesHubPage() {
                 <Link
                   key={idx}
                   href={item.path}
-                  className="group bg-white dark:bg-[#1a1a1a] rounded-[2rem] p-8 border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+                  className="group bg-white dark:bg-[#1a1a1a] rounded-3xl md:rounded-[2rem] p-6 sm:p-8 border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-14 h-14 rounded-2xl bg-[#9D224D]/10 text-[#9D224D] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#9D224D] group-hover:text-white transition-all duration-300">

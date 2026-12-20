@@ -4,7 +4,7 @@ import JsonLd from '@/components/seo/JsonLd';
 export const metadata: Metadata = {
   title: 'Contact Us | Start Your Next Digital Project',
   description:
-    'Get in touch with Sawda Digital. Reach out via phone (+880 1316 464075), email, or WhatsApp for custom web development, mobile apps, UI/UX, or digital marketing in Saidpur, Nilphamari, Rangpur Division, Bangladesh.',
+    'Get in touch with Sawda Digital. Reach out via phone (+880 1316 464075), email, or WhatsApp for custom web development, mobile apps, UI/UX, or digital marketing at Behind New Millennium School, Bangalipur Nijpara, Saidpur, Nilphamari, Bangladesh.',
   alternates: {
     canonical: 'https://sawdadigital.com/contact',
   },
@@ -30,7 +30,7 @@ const contactSchemas = {
       '@id': 'https://sawdadigital.com/contact#webpage',
       url: 'https://sawdadigital.com/contact',
       name: 'Contact Sawda Digital',
-      description: 'Contact page for Sawda Digital in Saidpur, Nilphamari, Rangpur Division, Bangladesh.',
+      description: 'Contact page for Sawda Digital at Behind New Millennium School, Bangalipur Nijpara, Saidpur, Nilphamari, Bangladesh.',
       mainEntity: {
         '@type': 'LocalBusiness',
         name: 'Sawda Digital',
@@ -38,9 +38,9 @@ const contactSchemas = {
         url: 'https://sawdadigital.com/contact',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Saidpur, Nilphamari',
+          streetAddress: 'Behind New Millennium School, Bangalipur Nijpara',
           addressLocality: 'Saidpur',
-          addressRegion: 'Rangpur Division',
+          addressRegion: 'Nilphamari, Rangpur Division',
           addressCountry: 'BD',
         },
       },

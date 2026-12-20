@@ -38,9 +38,9 @@ export default function Process({ language }: { language: Language }) {
   ];
 
   return (
-    <section className="py-24 bg-white dark:bg-[#161616] relative overflow-hidden transition-colors duration-300">
+    <section className="py-14 sm:py-20 md:py-24 bg-white dark:bg-[#161616] relative overflow-hidden transition-colors duration-300">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-        <div className="text-center mb-24">
+        <div className="text-center mb-12 md:mb-24">
           <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-4 uppercase shadow-sm">
             {language === 'bn' ? 'আমাদের প্রোডাকশন প্রক্রিয়া' : 'PRODUCTION WORKFLOW'}
           </div>
@@ -61,7 +61,7 @@ export default function Process({ language }: { language: Language }) {
         <div className="relative">
           <div className="absolute left-1/2 transform -translate-x-1/2 top-8 bottom-8 w-1 bg-gray-100 dark:bg-white/10 hidden md:block" />
           
-          <div className="space-y-12 md:space-y-24">
+          <div className="space-y-6 md:space-y-24">
             {steps.map((step, index) => {
               const isEven = index % 2 === 0;
               return (
@@ -69,7 +69,7 @@ export default function Process({ language }: { language: Language }) {
                   <div
                     className={`w-full md:w-1/2 ${isEven ? 'md:text-right' : 'md:text-left'}`}
                   >
-                    <div className="bg-[#FAFAFA] dark:bg-[#1a1a1a] p-8 md:p-10 rounded-[2rem] border border-[#FCE7F3] dark:border-white/10 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div className="bg-[#FAFAFA] dark:bg-[#1a1a1a] p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-[2rem] border border-[#FCE7F3] dark:border-white/10 shadow-sm hover:shadow-xl transition-all duration-300">
                       <span className="text-3xl font-black text-[#9D224D] font-mono block mb-2">{step.num}</span>
                       <h3 className="text-xl md:text-2xl font-bold text-[#111827] dark:text-white mb-3">{step.title}</h3>
                       <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 leading-relaxed">{step.description}</p>

@@ -7,13 +7,13 @@ import { LuCode } from 'react-icons/lu';
 
 export default function Hero({ language }: { language: Language }) {
   return (
-    <section className="relative bg-[#FAFAFA] dark:bg-[#111111] py-16 md:py-24 overflow-hidden min-h-[85vh] flex items-center transition-colors duration-300">
+    <section className="relative bg-[#FAFAFA] dark:bg-[#111111] py-12 sm:py-16 md:py-24 overflow-hidden lg:min-h-[85vh] flex items-center transition-colors duration-300">
       <div
         className="absolute inset-0 z-0 bg-grid-isometric"
       ></div>
       
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-8 items-center">
           
           {/* Left Content */}
           <div 
@@ -24,25 +24,25 @@ export default function Hero({ language }: { language: Language }) {
               {language === 'bn' ? 'ওয়েব ডিজাইন ও ডেভেলপমেন্ট প্যাকেজ' : 'WEB DEVELOPMENT PACKAGE'}
             </div>
             
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[70px] font-black text-[#111827] dark:text-white tracking-tight leading-[1.08]">
+            <h1 className="text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-[70px] font-black text-[#111827] dark:text-white tracking-tight leading-[1.08]">
               {language === 'bn' 
                 ? 'উচ্চগতির আধুনিক ওয়েবসাইট ও সফটওয়্যার সলিউশন।' 
                 : 'Websites and products engineered to perform.'}
             </h1>
             
-            <p className="mt-8 text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
+            <p className="mt-5 sm:mt-8 text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
               {language === 'bn'
                 ? 'হাই-কনভার্শন মার্কেটিং সাইট, SaaS প্ল্যাটফর্ম এবং ই-কমার্স সিস্টেম—সিনিয়র সফটওয়্যার ইঞ্জিনিয়ারদের দ্বারা নির্মিত যা শুরু থেকেই দ্রুত স্কেল করার জন্য তৈরি।'
                 : 'Marketing sites, SaaS platforms and commerce stacks — designed and built by senior engineers, ready to scale on day one.'}
             </p>
 
             {/* Action Area */}
-            <div className="mt-10 flex flex-col sm:flex-row gap-5">
-              <Link href="#pricing" className="bg-[#9D224D] hover:bg-[#7A173A] text-white font-bold py-4 px-8 rounded-full transition-all duration-300 shadow-[0_8px_20px_-6px_rgba(255,127,17,0.5)] hover:-translate-y-1 flex items-center justify-center gap-2">
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3.5 sm:gap-5">
+              <Link href="#pricing" className="bg-[#9D224D] hover:bg-[#7A173A] text-white font-bold py-3.5 sm:py-4 px-6 sm:px-8 rounded-full transition-all duration-300 shadow-[0_8px_20px_-6px_rgba(255,127,17,0.5)] hover:-translate-y-1 flex items-center justify-center gap-2">
                 <FaRocket className="w-4 h-4" />
                 {language === 'bn' ? 'প্রজেক্ট প্যাকেজ দেখুন' : 'View Packages'}
               </Link>
-              <Link href="/contact" className="bg-white dark:bg-[#1a1a1a] hover:bg-gray-100 dark:hover:bg-white/10 text-[#262626] dark:text-white border border-gray-200 dark:border-white/10 font-bold py-4 px-8 rounded-full transition-all duration-300 flex items-center justify-center">
+              <Link href="/contact" className="bg-white dark:bg-[#1a1a1a] hover:bg-gray-100 dark:hover:bg-white/10 text-[#262626] dark:text-white border border-gray-200 dark:border-white/10 font-bold py-3.5 sm:py-4 px-6 sm:px-8 rounded-full transition-all duration-300 flex items-center justify-center">
                 {language === 'bn' ? 'কাস্টম কোটেশন' : 'Get Custom Quote'}
               </Link>
             </div>

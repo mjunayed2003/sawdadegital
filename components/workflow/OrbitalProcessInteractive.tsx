@@ -54,10 +54,10 @@ export default function OrbitalProcessInteractive({
   return (
     <div className="mt-8 md:mt-12 grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:items-center">
       {/* Left Column: Interactive Orbital System Diagram */}
-      <div className="relative flex min-h-[380px] sm:min-h-[460px] lg:min-h-[580px] items-center justify-center overflow-hidden rounded-lg border border-white/14 bg-white/[0.055] p-4 sm:p-6 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.24)]">
-        <div className="pointer-events-none absolute inset-3 rounded-md border border-white/10 bg-dot-matrix-18 opacity-60" />
+      <div className="relative flex min-h-[300px] min-[380px]:min-h-[350px] sm:min-h-[440px] lg:min-h-[580px] items-center justify-center overflow-hidden rounded-lg border border-white/14 bg-white/[0.055] p-2 sm:p-6 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.24)]">
+        <div className="pointer-events-none absolute inset-2 sm:inset-3 rounded-md border border-white/10 bg-dot-matrix-18 opacity-60" />
 
-        <div className="relative h-[460px] w-[460px] flex-shrink-0 scale-[0.68] sm:scale-[0.82] md:scale-[0.92] lg:scale-100">
+        <div className="relative h-[460px] w-[460px] flex-shrink-0 scale-[0.58] min-[380px]:scale-[0.68] sm:scale-[0.82] md:scale-[0.92] lg:scale-100">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[408px] w-[408px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/22" />
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[298px] w-[298px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15" />
 

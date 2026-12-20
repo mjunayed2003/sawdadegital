@@ -100,7 +100,7 @@ export default async function PricingPage() {
     <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0f0f11] text-slate-900 dark:text-slate-100 selection:bg-[#9D224D] selection:text-white">
       <Navbar language={language} />
 
-      <main className="relative overflow-hidden pt-16 md:pt-20 pb-24">
+      <main className="relative overflow-hidden pt-10 sm:pt-16 md:pt-20 pb-16 sm:pb-24">
         <ServicePackages
           language={language}
           initialCategory="web-development"
@@ -162,7 +162,7 @@ export default async function PricingPage() {
 
         {/* Bottom Fast CTA Banner */}
         <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <div className="rounded-[2.5rem] bg-gradient-to-br from-[#111827] via-[#1a2333] to-[#0f172a] text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-2xl border border-white/10">
+          <div className="rounded-3xl md:rounded-[2.5rem] bg-gradient-to-br from-[#111827] via-[#1a2333] to-[#0f172a] text-white p-6 sm:p-12 text-center relative overflow-hidden shadow-2xl border border-white/10">
             <div className="relative z-10 max-w-2xl mx-auto">
               <h2 className="text-2xl sm:text-4xl font-black mb-4">
                 {language === 'bn'
@@ -179,14 +179,14 @@ export default async function PricingPage() {
                   href="https://wa.me/8801316464075?text=Hello%20Sawda%20Digital,%20I%20would%20like%20to%20discuss%20a%20project%20budget"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center gap-3 transition-all shadow-lg shadow-emerald-500/30 hover:scale-105"
+                  className="w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center gap-3 transition-all shadow-lg shadow-emerald-500/30 hover:scale-105"
                 >
                   <FaWhatsapp className="w-5 h-5" />
                   <span>{language === 'bn' ? 'হোয়াটসঅ্যাপে চ্যাট করুন' : 'WhatsApp Us Directly'}</span>
                 </a>
                 <Link
                   href="/contact"
-                  className="px-8 py-4 rounded-full bg-white text-slate-900 hover:bg-[#FCE7F3] font-bold text-sm flex items-center gap-2 transition-all shadow-md hover:scale-105"
+                  className="w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-slate-900 hover:bg-[#FCE7F3] font-bold text-sm flex items-center gap-2 transition-all shadow-md hover:scale-105"
                 >
                   <span>{language === 'bn' ? 'কাস্টম কোট পাঠান' : 'Submit Custom Brief'}</span>
                   <FaArrowRight className="w-4 h-4" />

@@ -3,7 +3,7 @@ import { FaPlay, FaVideo, FaFilm, FaSlidersH } from 'react-icons/fa';
 
 export default function Hero3D() {
   return (
-    <div className="relative w-full max-w-[340px] xs:max-w-[380px] sm:max-w-md lg:max-w-lg mx-auto flex items-center justify-center py-6 sm:py-0">
+    <div className="relative w-full max-w-[340px] min-[380px]:max-w-[380px] sm:max-w-md lg:max-w-lg mx-auto flex items-center justify-center py-10 sm:py-0 px-1 sm:px-0">
       <div className="animate-pulse-soft absolute w-56 sm:w-72 h-56 sm:h-72 rounded-full bg-gradient-to-tr from-[#9D224D]/25 to-rose-500/20 blur-3xl pointer-events-none" />
 
       <div className="animate-fade-up-delay-1 w-full bg-[#111827] rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/10 text-white relative z-10 overflow-hidden">

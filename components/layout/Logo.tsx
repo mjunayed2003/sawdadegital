@@ -25,8 +25,8 @@ export default function Logo({ className = "", isFooter = false, priority = fals
       <div 
         className={`relative overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03] ${
           isFooter 
-            ? 'h-11 sm:h-12 w-52 sm:w-64' 
-            : 'h-10 sm:h-11 md:h-12 w-48 sm:w-56 md:w-64'
+            ? 'h-10 sm:h-12 w-36 min-[380px]:w-44 sm:w-56 md:w-64' 
+            : 'h-9 sm:h-11 md:h-12 w-36 min-[380px]:w-44 sm:w-56 md:w-64'
         }`}
       >
         <div className="relative w-full h-full flex items-center justify-center">
@@ -38,8 +38,8 @@ export default function Logo({ className = "", isFooter = false, priority = fals
             priority={priority}
             className={`absolute max-w-none pointer-events-none object-contain transition-all duration-300 ${
               isFooter
-                ? 'w-[270px] sm:w-[320px] h-[270px] sm:h-[320px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mix-blend-screen invert hue-rotate-180 brightness-110 contrast-125'
-                : 'w-[250px] sm:w-[290px] md:w-[330px] h-[250px] sm:h-[290px] md:h-[330px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply dark:mix-blend-screen dark:invert dark:hue-rotate-180 dark:brightness-125'
+                ? 'w-[205px] min-[380px]:w-[240px] sm:w-[300px] md:w-[320px] h-[205px] min-[380px]:h-[240px] sm:h-[300px] md:h-[320px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mix-blend-screen invert hue-rotate-180 brightness-110 contrast-125'
+                : 'w-[200px] min-[380px]:w-[235px] sm:w-[290px] md:w-[330px] h-[200px] min-[380px]:h-[235px] sm:h-[290px] md:h-[330px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply dark:mix-blend-screen dark:invert dark:hue-rotate-180 dark:brightness-125'
             }`}
           />
         </div>

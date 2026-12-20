@@ -157,7 +157,7 @@ const organizationSchema = {
       },
       image: "https://sawdadigital.com/og-image.png",
       description:
-        "Sawda Digital is an elite full-service digital marketing and technology agency based in Saidpur, Nilphamari, Rangpur Division, serving all of Bangladesh and global clients, specializing in performance digital marketing, custom web design, mobile app engineering, UI/UX prototyping, and Google SEO.",
+        "Sawda Digital is an elite full-service digital marketing and technology agency based at Behind New Millennium School, Bangalipur Nijpara, Saidpur, Nilphamari, Rangpur Division, serving all of Bangladesh and global clients, specializing in performance digital marketing, custom web design, mobile app engineering, UI/UX prototyping, and Google SEO.",
       telephone: "+8801316464075",
       email: "sawdadigital@gmail.com",
       contactPoint: {
@@ -171,9 +171,9 @@ const organizationSchema = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Saidpur, Nilphamari",
+        streetAddress: "Behind New Millennium School, Bangalipur Nijpara",
         addressLocality: "Saidpur",
-        addressRegion: "Rangpur Division",
+        addressRegion: "Nilphamari, Rangpur Division",
         addressCountry: "BD",
       },
       geo: {

@@ -559,11 +559,11 @@ export default function ServicePackagesClient({
       )}
 
       {/* 3. Active Service Title Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 pt-2">
-        <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-4 uppercase shadow-xs">
+      <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-14 pt-2 px-1">
+        <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-[11px] sm:text-xs font-black tracking-widest mb-4 uppercase shadow-xs">
           {language === 'bn' ? 'সার্ভিস প্যাকেজ ও রেট' : 'SERVICE PACKAGES & RATES'}
         </div>
-        <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0f172a] dark:text-white tracking-tight mb-3">
+        <h3 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0f172a] dark:text-white tracking-tight mb-3">
           {currentSubCat ? currentSubCat.name : currentMainCat.title}
         </h3>
         <p className="text-sm sm:text-base text-slate-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
@@ -575,16 +575,16 @@ export default function ServicePackagesClient({
       <div
         className={`grid grid-cols-1 md:grid-cols-2 ${
           activeTiers.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-        } gap-8 mb-20 items-stretch`}
+        } gap-5 sm:gap-6 lg:gap-8 mb-12 md:mb-20 items-stretch`}
       >
         {activeTiers.map((plan) => {
           const isPopular = plan.isPopular;
           return (
             <div
               key={`${activeMainCat}-${activeSubCat}-${plan.id}`}
-              className={`rounded-[2.5rem] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 relative border ${
+              className={`rounded-3xl md:rounded-[2.5rem] p-5 sm:p-7 md:p-8 flex flex-col justify-between transition-all duration-300 relative border ${
                 isPopular
-                  ? 'bg-white dark:bg-[#1a1a1a] border-[#9D224D] shadow-2xl scale-[1.02] z-10'
+                  ? 'bg-white dark:bg-[#1a1a1a] border-[#9D224D] shadow-2xl lg:scale-[1.02] z-10'
                   : 'bg-white dark:bg-[#1a1a1a] border-[#FCE7F3] dark:border-white/10 shadow-md hover:shadow-xl hover:-translate-y-1'
               }`}
             >
@@ -665,14 +665,14 @@ export default function ServicePackagesClient({
       {activeAddons && activeAddons.length > 0 && (
         <div
           id="custom-addons-section"
-          className="bg-white dark:bg-[#161618] rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 shadow-xl p-6 sm:p-10 mb-12 transition-all"
+          className="bg-white dark:bg-[#161618] rounded-3xl md:rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 shadow-xl p-5 sm:p-8 md:p-10 mb-12 transition-all"
         >
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-            <div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+            <div className="min-w-0">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-orange-500/10 text-orange-600 dark:text-orange-400 mb-2 border border-orange-500/20">
                 {language === 'bn' ? 'কাস্টম অপশন' : 'CUSTOM MODULAR ADD-ONS'}
               </span>
-              <h4 className="text-xl sm:text-2xl font-black text-[#0f172a] dark:text-white">
+              <h4 className="text-lg sm:text-2xl font-black text-[#0f172a] dark:text-white">
                 {language === 'bn'
                   ? 'চেকবক্স দিয়ে কাস্টম অ্যাড-অন যোগ করুন (ঐচ্ছিক)'
                   : 'Customize Your Deliverables with Add-on Checkboxes'}
@@ -684,14 +684,14 @@ export default function ServicePackagesClient({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 p-2 rounded-2xl border border-slate-200/70 dark:border-white/10">
+            <div className="flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-2 w-full sm:w-auto bg-slate-100 dark:bg-white/5 p-2 rounded-2xl border border-slate-200/70 dark:border-white/10">
               <span className="text-xs font-bold text-slate-600 dark:text-gray-300 px-2 whitespace-nowrap">
                 {language === 'bn' ? 'নির্বাচিত প্যাকেজ:' : 'Base Package:'}
               </span>
               <select
                 value={activeTier?.id ?? ''}
                 onChange={(e) => setSelectedTierId(e.target.value)}
-                className="bg-white dark:bg-[#202024] text-xs font-bold text-slate-800 dark:text-white px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 focus:outline-none cursor-pointer"
+                className="w-full min-[420px]:w-auto min-w-0 bg-white dark:bg-[#202024] text-xs font-bold text-slate-800 dark:text-white px-3 py-2 min-[420px]:py-1.5 rounded-xl border border-slate-200 dark:border-white/10 focus:outline-none cursor-pointer"
               >
                 {activeTiers.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -742,7 +742,7 @@ export default function ServicePackagesClient({
           </div>
 
           {/* Bottom Summary Bar */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-[#1e293b] to-slate-900 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
+          <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-slate-900 via-[#1e293b] to-slate-900 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 border border-white/10">
             <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
               <div className="w-14 h-14 rounded-2xl bg-[#9D224D]/30 border border-[#9D224D]/50 flex items-center justify-center text-white text-2xl flex-shrink-0">
                 <FaStar />

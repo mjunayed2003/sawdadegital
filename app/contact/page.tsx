@@ -4,7 +4,8 @@ import Footer from '@/components/layout/Footer';
 import ProtectedEmail from '@/components/ui/ProtectedEmail';
 import ContactForm from '@/components/contact/ContactForm';
 import { getServerLanguage } from '@/lib/i18n-server';
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from 'react-icons/fa';
+import { SITE_LOCATION } from '@/lib/siteConfig';
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaExternalLinkAlt } from 'react-icons/fa';
 import { FaLinkedinIn, FaXTwitter, FaFacebookF, FaInstagram } from 'react-icons/fa6';
 import { LuMessageSquare } from 'react-icons/lu';
 
@@ -19,12 +20,12 @@ export default async function ContactPage() {
         <div className="absolute inset-0 top-0 h-[60vh] z-0 opacity-30 pointer-events-none bg-grid-dots" />
 
         {/* Header Section */}
-        <div className="relative z-10 pt-20 pb-12 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
-          <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-6 uppercase shadow-sm">
+        <div className="relative z-10 pt-12 sm:pt-20 pb-8 sm:pb-12 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
+          <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-5 sm:mb-6 uppercase shadow-sm">
             <LuMessageSquare className="w-3.5 h-3.5 mr-2 text-[#9D224D]" />{' '}
             {language === 'bn' ? 'যোগাযোগ করুন' : "LET'S CONNECT"}
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#262626] dark:text-white tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#262626] dark:text-white tracking-tight mb-5 sm:mb-6">
             {language === 'bn'
               ? 'আপনার পরবর্তী প্রজেক্ট শুরু করতে প্রস্তুত?'
               : 'Ready to start your next project?'}
@@ -41,7 +42,7 @@ export default async function ContactPage() {
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
             {/* Contact Information (SSR) */}
             <div className="w-full lg:w-5/12 xl:w-1/3 flex flex-col gap-6">
-              <div className="bg-[#111827] rounded-[2rem] p-8 md:p-10 text-white shadow-2xl relative overflow-hidden border border-white/10">
+              <div className="bg-[#111827] rounded-3xl md:rounded-[2rem] p-5 sm:p-8 md:p-10 text-white shadow-2xl relative overflow-hidden border border-white/10">
                 <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-[#9D224D] rounded-full blur-[80px] opacity-20 pointer-events-none" />
 
                 <h2 className="text-2xl font-bold mb-8 text-white">
@@ -53,13 +54,13 @@ export default async function ContactPage() {
                     <div className="w-12 h-12 rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
                       <FaPhoneAlt className="text-lg" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
                         {language === 'bn' ? 'ফোন করুন' : 'Call Us'}
                       </p>
                       <a
                         href="tel:+8801316464075"
-                        className="text-lg font-bold hover:text-[#9D224D] transition-colors"
+                        className="text-base sm:text-lg font-bold hover:text-[#9D224D] transition-colors break-words"
                       >
                         +880 1316 464075
                       </a>
@@ -70,11 +71,11 @@ export default async function ContactPage() {
                     <div className="w-12 h-12 rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
                       <FaEnvelope className="text-lg" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
                         {language === 'bn' ? 'ইমেইল পাঠান' : 'Email Us'}
                       </p>
-                      <ProtectedEmail className="text-lg font-bold hover:text-[#9D224D] transition-colors" />
+                      <ProtectedEmail className="text-sm sm:text-base md:text-lg font-bold hover:text-[#9D224D] transition-colors break-all" />
                     </div>
                   </div>
 
@@ -82,15 +83,18 @@ export default async function ContactPage() {
                     <div className="w-12 h-12 rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
                       <FaMapMarkerAlt className="text-lg" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
                         {language === 'bn' ? 'অফিস ঠিকানা' : 'Visit Us'}
                       </p>
-                      <p className="text-base font-bold leading-snug text-gray-200">
-                        {language === 'bn'
-                          ? 'সৈয়দপুর, নীলফামারী, রংপুর বিভাগ, বাংলাদেশ'
-                          : 'Saidpur, Nilphamari, Rangpur Division, Bangladesh'}
-                      </p>
+                      <a
+                        href={SITE_LOCATION.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="text-sm sm:text-base font-bold leading-snug text-gray-200 hover:text-[#9D224D] transition-colors inline-block"
+                      >
+                        {language === 'bn' ? SITE_LOCATION.addressBn : SITE_LOCATION.addressEn}
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -166,7 +170,7 @@ export default async function ContactPage() {
 
             {/* Contact Form Client Island */}
             <div className="w-full lg:w-7/12 xl:w-2/3">
-              <div className="bg-white dark:bg-[#1a1a1a] rounded-[2.5rem] p-8 md:p-12 shadow-xl border border-[#FCE7F3] dark:border-white/10 relative">
+              <div className="bg-white dark:bg-[#1a1a1a] rounded-3xl md:rounded-[2.5rem] p-5 sm:p-8 md:p-12 shadow-xl border border-[#FCE7F3] dark:border-white/10 relative">
                 <h2 className="text-2xl md:text-3xl font-black text-[#262626] dark:text-white mb-2">
                   {language === 'bn' ? 'আমাদের একটি মেসেজ পাঠান' : 'Send us a message'}
                 </h2>
@@ -178,6 +182,48 @@ export default async function ContactPage() {
 
                 <ContactForm language={language} />
               </div>
+            </div>
+          </div>
+
+          {/* Office Location & Embedded Google Map */}
+          <div className="mt-10 sm:mt-14 bg-white dark:bg-[#1a1a1a] rounded-3xl md:rounded-[2.5rem] p-5 sm:p-8 shadow-xl border border-[#FCE7F3] dark:border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 sm:mb-6">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#9D224D]/10 text-[#9D224D] flex items-center justify-center shrink-0">
+                  <FaMapMarkerAlt className="text-lg" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-lg sm:text-2xl font-black text-[#262626] dark:text-white">
+                    {language === 'bn' ? 'আমাদের অফিস লোকেশন' : 'Our Office Location'}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
+                    {language === 'bn' ? SITE_LOCATION.addressBn : SITE_LOCATION.addressEn}
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={SITE_LOCATION.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#9D224D] hover:bg-[#7A173A] text-white text-xs sm:text-sm font-bold shadow-md transition-all shrink-0"
+              >
+                <span>{language === 'bn' ? 'গুগল ম্যাপে খুলুন' : 'Open in Google Maps'}</span>
+                <FaExternalLinkAlt className="w-3 h-3" />
+              </a>
+            </div>
+
+            <div className="w-full h-72 sm:h-96 md:h-[420px] min-h-[280px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FCE7F3] dark:border-white/10 bg-slate-100 dark:bg-[#262626]">
+              <iframe
+                title="Sawda Digital Office Location Map"
+                src={SITE_LOCATION.mapsEmbedUrl}
+                width="100%"
+                height="420"
+                className="block w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>
