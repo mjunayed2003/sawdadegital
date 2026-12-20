@@ -199,6 +199,9 @@ export default async function ContactPage() {
                   <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
                     {language === 'bn' ? SITE_LOCATION.addressBn : SITE_LOCATION.addressEn}
                   </p>
+                  <p className="text-[11px] font-mono text-[#9D224D] dark:text-[#F472B6] mt-1">
+                    {SITE_LOCATION.plusCode}
+                  </p>
                 </div>
               </div>
 

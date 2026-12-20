@@ -8,10 +8,11 @@ export const SITE_LOCATION = {
   district: 'Nilphamari',
   region: 'Rangpur Division',
   country: 'BD',
-  latitude: 25.7785,
-  longitude: 88.8974,
+  plusCode: 'QWH5+G42, Saidpur, Bangladesh',
+  latitude: 25.7787401,
+  longitude: 88.907845,
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=25.7785,88.8974',
+    'https://www.google.com/maps?cid=5969764642330584207',
   mapsEmbedUrl:
-    'https://maps.google.com/maps?q=25.7785,88.8974+(Sawda+Digital)&t=&z=15&ie=UTF8&iwloc=B&output=embed',
+    'https://www.google.com/maps?cid=5969764642330584207&z=18&output=embed',
 } as const;
