@@ -23,7 +23,7 @@ export default function FAQ({ language }: FAQProps) {
       className="relative py-16 md:py-24 transition-colors duration-300"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Sticky Header */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9467A] dark:text-[#F472B6]">

@@ -93,7 +93,7 @@ export default function TechStack({ language }: TechStackProps) {
           </p>
         </div>
 
-        <div className="mt-8 md:mt-12 grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        <div className="mt-8 md:mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {stacks.map((stack, idx) => (
             <div key={idx} className="card-3d-wrapper">
               <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-[#F3D4E3] dark:border-white/10 bg-white/80 dark:bg-[#1B0C13]/85 p-5 md:p-6 backdrop-blur-md shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9467A]/60 hover:shadow-lift">

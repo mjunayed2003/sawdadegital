@@ -313,6 +313,7 @@ export default async function RootLayout({
   return (
     <html
       lang={language}
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased scroll-smooth`}
       suppressHydrationWarning
     >

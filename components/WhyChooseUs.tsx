@@ -79,7 +79,7 @@ export default function WhyChooseUs({ language }: WhyChooseUsProps) {
           </p>
         </div>
 
-        <div className="mt-8 md:mt-12 grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-6">
+        <div className="mt-8 md:mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-6">
           {reasons.map((item, idx) => {
             const colSpan = idx === 3 ? 'lg:col-span-2 lg:col-start-2' : 'lg:col-span-2';
 

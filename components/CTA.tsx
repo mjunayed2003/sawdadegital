@@ -48,8 +48,8 @@ export default function CTA({ language }: CTAProps) {
           <div className="pointer-events-none absolute inset-0 bg-eng-grid-36 opacity-[0.14]" />
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#F472B6]/22 blur-3xl spotlight-drift" />
 
-          <div className="relative z-10 grid items-center gap-8 md:gap-10 lg:grid-cols-[1.05fr_0.75fr]">
-            <div>
+          <div className="relative z-10 grid grid-cols-1 items-center gap-8 md:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.75fr)]">
+            <div className="min-w-0">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md">
                 <LuCompass className="w-3.5 h-3.5 text-[#F472B6]" />
                 <span>{language === 'bn' ? 'চলুন শুরু করি' : "Let's Build"}</span>

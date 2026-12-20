@@ -215,7 +215,7 @@ export default function Services({ language }: ServicesProps) {
           </p>
         </div>
 
-        <div className="mt-8 md:mt-12 grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-6">
+        <div className="mt-8 md:mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-6">
           {serviceItems.map((service, index) => {
             const bullets = language === 'bn' ? service.bulletsBn : service.bulletsEn;
             const colClasses =

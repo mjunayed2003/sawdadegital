@@ -90,7 +90,7 @@ export default function SelectedWork({ language }: SelectedWorkProps) {
           </p>
         </div>
 
-        <div className="mt-8 md:mt-12 grid gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+        <div className="mt-8 md:mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
           {projects.map((project) => (
             <div key={project.id} className="card-3d-wrapper">
               <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#F3D4E3] dark:border-white/10 bg-white/85 dark:bg-[#1B0C13]/85 backdrop-blur-md shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9467A]/60 hover:shadow-lift">

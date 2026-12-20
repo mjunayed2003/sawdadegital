@@ -60,7 +60,7 @@ export default function Footer({ language }: FooterProps) {
       <div className="pointer-events-none absolute inset-0 bg-eng-grid-42 opacity-[0.08]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:gap-6 xl:grid-cols-[1.35fr_0.85fr_0.9fr_1fr]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:gap-6 xl:grid-cols-[1.35fr_0.85fr_0.9fr_1fr]">
           {/* Col 1: Brand Card */}
           <div className="flex flex-col justify-between rounded-xl border border-white/14 bg-white/[0.07] p-5 md:p-6 backdrop-blur-xl shadow-[0_24px_70px_rgba(0,0,0,0.2)] transition-colors duration-300 hover:border-white/24 hover:bg-white/[0.10]">
             <div>

@@ -73,7 +73,7 @@ export default function Leadership({ language }: LeadershipProps) {
           </p>
         </div>
 
-        <div className="mt-8 md:mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
+        <div className="mt-8 md:mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
           {teamMembers.map((member) => (
             <div key={member.id} className="card-3d-wrapper">
               <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-[#F3D4E3] dark:border-white/10 bg-white/85 dark:bg-[#1B0C13]/85 p-5 text-center backdrop-blur-md shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9467A]/60 hover:shadow-lift">

@@ -52,7 +52,7 @@ export default function OrbitalProcessInteractive({
   const [activeStep, setActiveStep] = useState<number>(0);
 
   return (
-    <div className="mt-8 md:mt-12 grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:items-center">
+    <div className="mt-8 md:mt-12 grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:items-center">
       {/* Left Column: Interactive Orbital System Diagram */}
       <div className="relative flex min-h-[300px] min-[380px]:min-h-[350px] sm:min-h-[440px] lg:min-h-[580px] items-center justify-center overflow-hidden rounded-lg border border-white/14 bg-white/[0.055] p-2 sm:p-6 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.24)]">
         <div className="pointer-events-none absolute inset-2 sm:inset-3 rounded-md border border-white/10 bg-dot-matrix-18 opacity-60" />
@@ -130,7 +130,7 @@ export default function OrbitalProcessInteractive({
       </div>
 
       {/* Right Column: 2x3 Glassmorphic Dark Step Cards Grid */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:gap-4">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:gap-4 min-w-0">
         {steps.map((step, idx) => {
           const isActive = activeStep === idx;
           return (

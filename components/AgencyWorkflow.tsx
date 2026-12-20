@@ -85,7 +85,7 @@ export default function AgencyWorkflow({ language }: AgencyWorkflowProps) {
   return (
     <section
       id="process"
-      className="relative overflow-hidden bg-sawda-dark-band py-16 md:py-24 text-white"
+      className="relative overflow-hidden scroll-mt-28 lg:scroll-mt-20 bg-sawda-dark-band py-16 md:py-24 text-white"
     >
       <div className="pointer-events-none absolute inset-0 bg-eng-grid-36 opacity-[0.14]" />
       <div className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#F472B6]/18 blur-3xl spotlight-drift" />

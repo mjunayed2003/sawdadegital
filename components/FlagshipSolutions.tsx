@@ -30,7 +30,7 @@ export default function FlagshipSolutions({ language }: FlagshipSolutionsProps) 
           </p>
         </div>
 
-        <div className="mx-auto mt-8 md:mt-12 grid max-w-5xl gap-5 md:grid-cols-2 md:gap-8">
+        <div className="mx-auto mt-8 md:mt-12 grid grid-cols-1 max-w-5xl gap-5 md:grid-cols-2 md:gap-8">
           {/* Card 1: Sawda Commerce Suite */}
           <div className="relative flex flex-col overflow-hidden rounded-2xl border border-[#F3D4E3] dark:border-white/12 bg-white/85 dark:bg-[#1B0C13]/88 p-5 md:p-6 backdrop-blur-md shadow-[0_12px_36px_rgba(42,8,21,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9467A]/60">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#7A173A] to-[#9D224D]" />

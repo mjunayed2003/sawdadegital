@@ -87,9 +87,9 @@ export default function Hero({ language }: HeroProps) {
       <div className="pointer-events-none absolute top-1/4 -right-24 h-96 w-96 rounded-full bg-[#9D224D]/45 blur-3xl spotlight-drift-slow" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 sm:gap-10 md:gap-12 lg:grid-cols-[1fr_0.95fr] lg:min-h-[calc(100vh-2rem)] pt-20 pb-12 sm:pt-28 sm:pb-16 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:min-h-[calc(100vh-2rem)] pt-32 pb-12 sm:pt-36 sm:pb-16 lg:pt-28 lg:pb-24">
           {/* Left Column */}
-          <div className="max-w-2xl min-w-0 animate-fade-up">
+          <div className="w-full max-w-2xl min-w-0 animate-fade-up">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] min-[380px]:text-[11px] sm:text-xs font-semibold text-white/90 backdrop-blur-md max-w-full">
               <LuLayers className="w-3.5 h-3.5 shrink-0 text-[#F472B6]" />
               <span className="truncate">
@@ -141,16 +141,16 @@ export default function Hero({ language }: HeroProps) {
               ))}
             </div>
 
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
               {miniStats.map((stat, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-white/12 bg-white/[0.06] px-3.5 py-3 backdrop-blur-md"
+                  className="min-w-0 rounded-xl border border-white/12 bg-white/[0.06] px-2.5 py-2.5 sm:px-3.5 sm:py-3 backdrop-blur-md"
                 >
-                  <div className="font-heading text-lg sm:text-xl font-bold text-[#FCE7F3]">
+                  <div className="font-heading text-base sm:text-xl font-bold text-[#FCE7F3]">
                     {stat.value}
                   </div>
-                  <div className="mt-0.5 text-[11px] sm:text-xs text-white/70">
+                  <div className="mt-0.5 text-[10px] sm:text-xs leading-tight text-white/70 break-words">
                     {stat.label}
                   </div>
                 </div>
@@ -159,7 +159,7 @@ export default function Hero({ language }: HeroProps) {
           </div>
 
           {/* Right Column: Glass Command Console Mockup */}
-          <div className="relative animate-fade-up-delay-1">
+          <div className="relative w-full min-w-0 animate-fade-up-delay-1">
             <div className="hidden sm:flex float-gentle absolute -left-5 -top-5 z-20 items-center gap-2.5 rounded-xl border border-white/20 bg-[#2A0815]/90 px-3.5 py-2.5 backdrop-blur-xl shadow-[0_14px_35px_rgba(0,0,0,0.35)]">
               <span className="inline-flex size-8 items-center justify-center rounded-lg bg-[#9D224D] text-[#FCE7F3]">
                 <FiShoppingBag className="w-4 h-4" />
@@ -191,16 +191,16 @@ export default function Hero({ language }: HeroProps) {
 
             <div className="group relative rounded-2xl sm:rounded-3xl border border-white/14 bg-white/[0.04] p-3 sm:p-5 backdrop-blur-3xl shadow-[0_24px_70px_rgba(0,0,0,0.38),inset_0_1px_2px_rgba(255,255,255,0.16)]">
               <div className="rounded-2xl border border-white/10 bg-[#1B050E]/85 p-3.5 sm:p-5 backdrop-blur-md">
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
-                  <div className="flex items-center gap-3">
-                    <div className="inline-flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#9D224D] to-[#D9467A] text-white shadow-glass">
+                <div className="flex items-center justify-between gap-2.5 border-b border-white/10 pb-3.5 min-w-0">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div className="inline-flex size-9 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#9D224D] to-[#D9467A] text-white shadow-glass">
                       <LuLayoutDashboard className="w-4 h-4" />
                     </div>
-                    <div>
-                      <div className="font-heading text-sm font-semibold text-white">
+                    <div className="min-w-0">
+                      <div className="truncate font-heading text-sm font-semibold text-white">
                         Sawda Command
                       </div>
-                      <div className="text-[11px] text-white/60">
+                      <div className="truncate text-[11px] text-white/60">
                         {language === 'bn' ? 'ডিজিটাল গ্রোথ ও ইঞ্জিনিয়ারিং লেয়ার' : 'Digital growth & engineering layer'}
                       </div>
                     </div>
@@ -234,13 +234,13 @@ export default function Hero({ language }: HeroProps) {
                   ))}
                 </div>
 
-                <div className="mt-4 grid gap-2.5">
+                <div className="mt-4 grid grid-cols-1 gap-2.5">
                   {liveModules.map((mod, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-3.5 py-2.5 transition-colors hover:border-[#F472B6]/35 hover:bg-white/[0.06]"
+                      className="flex min-w-0 items-center justify-between gap-2.5 sm:gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2.5 sm:px-3.5 transition-colors hover:border-[#F472B6]/35 hover:bg-white/[0.06]"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex flex-1 items-center gap-2.5 sm:gap-3 min-w-0">
                         <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#9D224D]/40 border border-white/10">
                           {mod.icon}
                         </span>
