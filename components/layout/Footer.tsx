@@ -1,125 +1,110 @@
-"use client";
 import React from 'react';
 import Link from 'next/link';
 import Logo from '@/components/layout/Logo';
-import { 
-  FaFacebookF, 
-  FaLinkedinIn, 
-  FaXTwitter, 
-  FaInstagram, 
-  FaYoutube, 
-  FaGithub, 
-  FaEnvelope, 
-  FaPhone, 
-  FaLocationDot, 
-  FaArrowUp, 
-  FaPaperPlane 
-} from 'react-icons/fa6';
-import { useLanguage } from '@/components/LanguageContext';
+import ScrollToTopButton from '@/components/layout/ScrollToTopButton';
 import ProtectedEmail from '@/components/ui/ProtectedEmail';
+import { getTranslator, type Language } from '@/lib/i18n';
+import {
+  FaFacebookF,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaInstagram,
+  FaYoutube,
+  FaPhone,
+  FaEnvelope,
+  FaLocationDot,
+  FaWhatsapp,
+} from 'react-icons/fa6';
 
-export default function Footer() {
-  const { t, language } = useLanguage();
+interface FooterProps {
+  language: Language;
+}
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+export default function Footer({ language }: FooterProps) {
+  const t = getTranslator(language);
 
-  const services = [
-    { name: t('webDesign'), path: '/services/web-development' },
-    { name: t('mediaProduction'), path: '/services/video-production' },
-    { name: t('socialMarketing'), path: '/services/marketing-sales' },
-    { name: t('brandingGraphics'), path: '/services/graphics-design' },
-    { name: t('seoGoogle'), path: '/services/seo' },
-    { name: t('ecommerce'), path: '/services/ecommerce' },
-    { name: t('appDev'), path: '/services/app-development' },
-    { name: t('uiUx'), path: '/services/ui-ux' },
-  ];
-
-  const quickLinks = [
+  const companyLinks = [
     { name: t('home'), path: '/' },
+    { name: language === 'bn' ? 'আমাদের সম্পর্কে' : 'About Us', path: '/about' },
     { name: t('ourTeam'), path: '/expertise' },
     { name: t('projects'), path: '/projects' },
+    { name: t('pricing'), path: '/pricing' },
     { name: t('contact'), path: '/contact' },
   ];
 
+  const serviceLinks = [
+    { name: t('webDesign'), path: '/services/web-development' },
+    { name: t('appDev'), path: '/services/app-development' },
+    { name: t('ecommerce'), path: '/services/ecommerce' },
+    { name: t('seoGoogle'), path: '/services/seo' },
+    { name: t('uiUx'), path: '/services/ui-ux' },
+    { name: t('socialMarketing'), path: '/services/marketing-sales' },
+    { name: t('brandingGraphics'), path: '/services/graphics-design' },
+    { name: t('mediaProduction'), path: '/services/video-production' },
+  ];
+
+  const socialLinks = [
+    { icon: <FaFacebookF className="w-4 h-4" />, href: 'https://www.facebook.com/share/194KjGcPox/?mibextid=wwXIfr', label: 'Facebook' },
+    { icon: <FaLinkedinIn className="w-4 h-4" />, href: 'https://linkedin.com/company/sawdadigital', label: 'LinkedIn' },
+    { icon: <FaInstagram className="w-4 h-4" />, href: 'https://www.instagram.com/sawdadigital?stkn=cGJuazZmNHZ1bjc4&utm_source=qr', label: 'Instagram' },
+    { icon: <FaXTwitter className="w-4 h-4" />, href: 'https://x.com/sawdadigital?s=11', label: 'X' },
+    { icon: <FaYoutube className="w-4 h-4" />, href: 'https://youtube.com/@sawdadigital', label: 'YouTube' },
+  ];
+
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="relative bg-[#111111] text-gray-300 pt-20 pb-10 border-t border-white/10 overflow-hidden font-sans">
-      {/* Ambient background glows */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#9D224D]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#334155]/10 rounded-full blur-3xl pointer-events-none" />
+    <footer className="relative overflow-hidden bg-sawda-dark-band text-white pt-12 pb-28 md:pt-16 md:pb-32 font-sans">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px shimmer-border" />
+      <div className="pointer-events-none absolute inset-0 bg-eng-grid-42 opacity-[0.08]" />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-white/10">
-          
-          {/* Brand Col (5 cols) */}
-          <div className="lg:col-span-4 space-y-6">
-            <Logo isFooter />
-            
-            <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
-              {language === 'bn' 
-                ? 'সাওদা ডিজিটাল—ডিজাইন, সফটওয়্যার ডেভেলপমেন্ট, এআই ও ডিজিটাল মার্কেটিংয়ের সমন্বয়ে আপনার ব্যবসাকে নিয়ে যায় অনন্য উচ্চতায়।'
-                : 'Sawda Digital brings design, software engineering, AI intelligence, and strategic marketing together to elevate your digital footprint globally.'}
-            </p>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:gap-6 xl:grid-cols-[1.35fr_0.85fr_0.9fr_1fr]">
+          {/* Col 1: Brand Card */}
+          <div className="flex flex-col justify-between rounded-xl border border-white/14 bg-white/[0.07] p-5 md:p-6 backdrop-blur-xl shadow-[0_24px_70px_rgba(0,0,0,0.2)] transition-colors duration-300 hover:border-white/24 hover:bg-white/[0.10]">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Logo isFooter />
+                <span className="inline-flex items-center rounded-full border border-[#F472B6]/40 bg-[#F472B6]/15 px-3 py-1 text-[11px] font-semibold text-[#FCE7F3]">
+                  {language === 'bn' ? 'ডিজিটাল ও টেক স্টুডিও' : 'Digital & Tech Studio'}
+                </span>
+              </div>
 
-            {/* Contact Pills */}
-            <div className="space-y-3 pt-2 text-xs">
-              <div className="flex items-center gap-3 text-gray-300">
-                <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#9D224D] flex-shrink-0">
-                  <FaPhone className="w-3.5 h-3.5" />
-                </span>
-                <a href="tel:+8801316464075" className="hover:text-[#9D224D] transition-colors font-medium">+880 1316 464075</a>
-              </div>
-              <div className="flex items-center gap-3 text-gray-300">
-                <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#9D224D] flex-shrink-0">
-                  <FaEnvelope className="w-3.5 h-3.5" />
-                </span>
-                <ProtectedEmail accentAt={true} className="hover:text-[#9D224D] transition-colors" />
-              </div>
-              <div className="flex items-start gap-3 text-gray-300">
-                <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#9D224D] flex-shrink-0 mt-0.5">
-                  <FaLocationDot className="w-3.5 h-3.5" />
-                </span>
-                <address className="not-italic leading-relaxed text-gray-400">
-                  Saidpur, Nilphamari, Rangpur Division, Bangladesh
-                </address>
-              </div>
+              <p className="mt-4 text-sm leading-6 text-white/75">
+                {language === 'bn'
+                  ? 'সাওদা ডিজিটাল—ডিজাইন, সফটওয়্যার ইঞ্জিনিয়ারিং, এসইও ও পারফরম্যান্স মার্কেটিংয়ের সমন্বয়ে আপনার ব্র্যান্ডকে নিয়ে যায় পরবর্তী উচ্চতায়।'
+                  : 'Sawda Digital combines custom web & app engineering, UI/UX design, technical SEO, and performance marketing to scale ambitious brands globally.'}
+              </p>
             </div>
 
-            {/* Social Icons */}
-            <div className="flex items-center gap-2.5 pt-2">
-              <a href="https://www.facebook.com/share/194KjGcPox/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer nofollow" aria-label="Facebook" className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#9D224D] border border-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <FaFacebookF className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://linkedin.com/company/sawdadigital" target="_blank" rel="noopener noreferrer nofollow" aria-label="LinkedIn" className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#9D224D] border border-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <FaLinkedinIn className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://youtube.com/@sawdadigital" target="_blank" rel="noopener noreferrer nofollow" aria-label="YouTube" className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#9D224D] border border-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <FaYoutube className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://x.com/sawdadigital?s=11" target="_blank" rel="noopener noreferrer nofollow" aria-label="Twitter" className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#9D224D] border border-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <FaXTwitter className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://www.instagram.com/sawdadigital?stkn=cGJuazZmNHZ1bjc4&utm_source=qr" target="_blank" rel="noopener noreferrer nofollow" aria-label="Instagram" className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#9D224D] border border-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <FaInstagram className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://github.com/sawdadigital" target="_blank" rel="noopener noreferrer nofollow" aria-label="GitHub" className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#9D224D] border border-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <FaGithub className="w-3.5 h-3.5" />
-              </a>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  aria-label={social.label}
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-white/14 bg-white/[0.07] text-white/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FCE7F3] hover:bg-[#FCE7F3] hover:text-[#2A0815] hover:shadow-[0_0_20px_rgba(244,114,182,0.45)]"
+                >
+                  {social.icon}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Quick Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white border-l-2 border-[#9D224D] pl-3">
-              {language === 'bn' ? 'নেভিগেশন' : 'Company'}
+          {/* Col 2: Company Card */}
+          <div className="rounded-xl border border-white/10 bg-white/[0.045] p-5 md:p-6 backdrop-blur-md transition-colors duration-300 hover:border-white/18">
+            <h4 className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#F9A8D4]">
+              {language === 'bn' ? 'কোম্পানি' : 'Company'}
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              {quickLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Link href={link.path} className="text-gray-400 hover:text-[#9D224D] transition-colors flex items-center gap-1.5 group">
-                    <span className="text-[#9D224D] opacity-0 group-hover:opacity-100 transition-opacity">›</span>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {companyLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    href={link.path}
+                    className="group relative inline-block text-white/78 transition-colors hover:text-white after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#F472B6] after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  >
                     {link.name}
                   </Link>
                 </li>
@@ -127,16 +112,18 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white border-l-2 border-[#9D224D] pl-3">
+          {/* Col 3: Services Card */}
+          <div className="rounded-xl border border-white/10 bg-white/[0.045] p-5 md:p-6 backdrop-blur-md transition-colors duration-300 hover:border-white/18">
+            <h4 className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#F9A8D4]">
               {language === 'bn' ? 'সেবাসমূহ' : 'Services'}
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              {services.map((service, idx) => (
-                <li key={idx}>
-                  <Link href={service.path} className="text-gray-400 hover:text-[#9D224D] transition-colors flex items-center gap-1.5 group">
-                    <span className="text-[#9D224D] opacity-0 group-hover:opacity-100 transition-opacity">›</span>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {serviceLinks.map((service) => (
+                <li key={service.path}>
+                  <Link
+                    href={service.path}
+                    className="group relative inline-block text-white/78 transition-colors hover:text-white after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#F472B6] after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  >
                     {service.name}
                   </Link>
                 </li>
@@ -144,64 +131,68 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter / Call to Action (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white border-l-2 border-[#9D224D] pl-3">
-              {language === 'bn' ? 'যুক্ত থাকুন' : 'Stay Connected'}
-            </h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              {language === 'bn' 
-                ? 'আমাদের নতুন আপডেট, অফার ও টেকনোলজি ইনসাইটস পেতে সাবস্ক্রাইব করুন।' 
-                : 'Subscribe to our newsletter for insights on technology, design, and digital growth.'}
-            </p>
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-2">
-              <div className="relative">
-                <input 
-                  type="email" 
-                  placeholder={language === 'bn' ? 'আপনার ইমেইল...' : 'Enter your email...'} 
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-xs focus:outline-none focus:border-[#9D224D] transition-colors"
-                />
-                <button 
-                  type="submit"
-                  className="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-[#9D224D] hover:bg-[#7A173A] text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center"
+          {/* Col 4: Contact Card */}
+          <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.045] p-5 md:p-6 backdrop-blur-md transition-colors duration-300 hover:border-white/18">
+            <div>
+              <h4 className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#F9A8D4]">
+                {language === 'bn' ? 'যোগাযোগ' : 'Contact'}
+              </h4>
+              <div className="mt-4 space-y-3.5 text-sm text-white/80">
+                <a
+                  href="tel:+8801316464075"
+                  className="flex items-center gap-3 transition-colors hover:text-[#FCE7F3]"
                 >
-                  <FaPaperPlane className="w-3 h-3" />
-                </button>
-              </div>
-            </form>
-            <div className="pt-2">
-              <Link 
-                href="/contact" 
-                className="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold transition-all gap-2 group"
-              >
-                <span>{language === 'bn' ? 'আমাদের সাথে যোগাযোগ করুন' : 'Start a Conversation'}</span>
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-            </div>
-          </div>
+                  <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.06] text-[#F472B6]">
+                    <FaPhone className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="font-medium">+880 1316 464075</span>
+                </a>
 
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.06] text-[#F472B6]">
+                    <FaEnvelope className="w-3.5 h-3.5" />
+                  </span>
+                  <ProtectedEmail accentAt={true} className="text-white/85 hover:text-[#FCE7F3] transition-colors" />
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.06] text-[#F472B6] mt-0.5">
+                    <FaLocationDot className="w-3.5 h-3.5" />
+                  </span>
+                  <address className="not-italic text-xs leading-5 text-white/70">
+                    Saidpur, Nilphamari, Rangpur Division, Bangladesh
+                  </address>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/8801316464075"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2.5 text-xs font-semibold text-white transition-all hover:border-[#FCE7F3]/60 hover:bg-[#FCE7F3] hover:text-[#2A0815]"
+            >
+              <FaWhatsapp className="w-4 h-4" />
+              <span>{language === 'bn' ? 'হোয়াটসঅ্যাপে কথা বলুন' : 'Chat on WhatsApp'}</span>
+            </a>
+          </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        {/* Bottom Legal Bar */}
+        <div className="mt-8 md:mt-10 flex flex-col gap-4 border-t border-white/10 pt-5 md:flex-row md:items-center md:justify-between md:pt-6 text-xs sm:text-sm text-white/60">
           <p>
-            © {new Date().getFullYear()} <span className="text-gray-400 font-semibold">Sawda Digital</span>. {language === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}
+            © {currentYear} <span className="font-semibold text-white/85">Sawda Digital</span>.{' '}
+            {language === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}
           </p>
 
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-gray-300 transition-colors">
+          <div className="flex items-center gap-5">
+            <Link href="/contact" className="transition-colors hover:text-white">
               {language === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}
             </Link>
-            <Link href="/terms" className="hover:text-gray-300 transition-colors">
-              {language === 'bn' ? 'শর্তাবলী' : 'Terms of Service'}
+            <Link href="/contact" className="transition-colors hover:text-white">
+              {language === 'bn' ? 'শর্তাবলী' : 'Terms & Conditions'}
             </Link>
-            <button 
-              onClick={scrollToTop}
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#9D224D] text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 ml-2"
-              title="Scroll to top"
-            >
-              <FaArrowUp className="w-3 h-3" />
-            </button>
+            <ScrollToTopButton />
           </div>
         </div>
       </div>

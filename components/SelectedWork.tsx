@@ -1,145 +1,207 @@
-"use client";
 import React from 'react';
-import { Variants } from 'framer-motion';
-import { useSafeMotion } from '@/components/ui/SafeMotion';
-import { useLanguage } from '@/components/LanguageContext';
-import { FiArrowRight } from 'react-icons/fi';
 import Link from 'next/link';
-import Image from 'next/image';
+import { FiArrowRight, FiArrowUpRight, FiBarChart2, FiShoppingBag, FiBookOpen, FiGlobe } from 'react-icons/fi';
+import { getTranslator, type Language } from '@/lib/i18n';
 
-const projects = [
-  {
-    id: 1,
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
-    titleKey: 'project3Title',
-    descKey: 'project3Desc',
-    textColor: 'text-[#9D224D]',
-    bgColor: 'bg-[#9D224D]',
-  },
-  {
-    id: 2,
-    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80',
-    titleKey: 'project1Title',
-    descKey: 'project1Desc',
-    textColor: 'text-[#334155] dark:text-slate-400',
-    bgColor: 'bg-[#334155] dark:bg-slate-400',
-  },
-  {
-    id: 3,
-    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80',
-    titleKey: 'project2Title',
-    descKey: 'project2Desc',
-    textColor: 'text-[#262626] dark:text-gray-300',
-    bgColor: 'bg-[#262626] dark:bg-gray-300',
-  }
-];
+interface SelectedWorkProps {
+  language: Language;
+}
 
-export default function SelectedWork() {
-  const { t } = useLanguage();
-  const { MotionDiv } = useSafeMotion();
+export default function SelectedWork({ language }: SelectedWorkProps) {
+  const t = getTranslator(language);
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
-      transition: { staggerChildren: 0.2 } 
-    }
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } }
-  };
+  const projects = [
+    {
+      id: 1,
+      category: language === 'bn' ? 'ই-কমার্স প্ল্যাটফর্ম' : 'E-COMMERCE PLATFORM',
+      title: t('project1Title'),
+      subtitle: 'retailwave.store',
+      desc: t('project1Desc'),
+      icon: <FiShoppingBag className="w-4 h-4 text-[#2A0815]" />,
+      metric: '+240% Sales',
+      domainTags: ['Retail', 'Direct-to-Consumer'],
+      deliverableTags: ['Next.js', 'bKash/Stripe'],
+      progress: 'w-4/5',
+      href: '/projects',
+    },
+    {
+      id: 2,
+      category: language === 'bn' ? 'SaaS অ্যানালিটিক্স' : 'SAAS ANALYTICS',
+      title: t('project3Title'),
+      subtitle: 'pulse.novatech.io',
+      desc: t('project3Desc'),
+      icon: <FiBarChart2 className="w-4 h-4 text-[#2A0815]" />,
+      metric: '99.9% Uptime',
+      domainTags: ['B2B SaaS', 'Data Ops'],
+      deliverableTags: ['React', 'Real-Time API'],
+      progress: 'w-11/12',
+      href: '/projects',
+    },
+    {
+      id: 3,
+      category: language === 'bn' ? 'এডটেক ও পোর্টাল' : 'EDTECH SYSTEM',
+      title: t('project2Title'),
+      subtitle: 'campus.eduflow.edu',
+      desc: t('project2Desc'),
+      icon: <FiBookOpen className="w-4 h-4 text-[#2A0815]" />,
+      metric: '12K+ Students',
+      domainTags: ['Education', 'Cloud Portal'],
+      deliverableTags: ['Full-Stack', 'Role Auth'],
+      progress: 'w-5/6',
+      href: '/projects',
+    },
+    {
+      id: 4,
+      category: language === 'bn' ? 'এসইও ও গ্রোথ হাব' : 'SEO & GROWTH HUB',
+      title: language === 'bn' ? 'এন্টারপ্রাইজ গ্রোথ সিস্টেম' : 'Enterprise Growth Portal',
+      subtitle: 'growth.apexmedia.co',
+      desc:
+        language === 'bn'
+          ? 'টেকনিক্যাল এসইও, হাই-কনভার্শন ল্যান্ডিং পেজ ও মেটা/গুগল অ্যাডস অটোমেশন সিস্টেম।'
+          : 'Technical SEO overhaul, conversion-first landing pages, and automated Google & Meta acquisition funnels.',
+      icon: <FiGlobe className="w-4 h-4 text-[#2A0815]" />,
+      metric: '3.5x Traffic',
+      domainTags: ['SEO', 'Performance Ads'],
+      deliverableTags: ['CRO', 'Analytics'],
+      progress: 'w-3/4',
+      href: '/projects',
+    },
+  ];
 
   return (
-    <section className="py-24 bg-white dark:bg-[#1a1a1a] relative overflow-hidden transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Decorative Background Glows */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#9D224D] rounded-full blur-[150px] opacity-10 pointer-events-none -z-10"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#334155] rounded-full blur-[120px] opacity-15 pointer-events-none -z-10"></div>
+    <section
+      id="work"
+      className="relative bg-white/60 dark:bg-white/[0.02] py-16 md:py-24 transition-colors duration-300"
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9467A]/35 to-transparent" />
 
-        {/* Header */}
-        <MotionDiv 
-          className="text-center mb-24"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <div className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-[10px] font-black tracking-[0.25em] mb-4 uppercase shadow-sm transition-colors duration-300">
-            {t('selectedWork')}
-          </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[#262626] dark:text-white tracking-tight transition-colors duration-300">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9467A] dark:text-[#F472B6]">
+            {language === 'bn' ? 'নির্বাচিত কাজ' : 'FEATURED WORK'}
+          </p>
+          <h2 className="mt-3 font-heading text-2xl sm:text-3xl md:text-[40px] font-semibold leading-tight tracking-[-0.02em] text-[#1F0D15] dark:text-white text-balance">
             {t('recentProud')}
           </h2>
-        </MotionDiv>
+          <p className="mt-4 text-sm sm:text-base md:text-lg leading-7 text-[#5F4B54] dark:text-[#CBBAC2]">
+            {language === 'bn'
+              ? 'আধুনিক ইঞ্জিনিয়ারিং, ইউআই/ইউএক্স ডিজাইন এবং ডেটা-ড্রিভেন মার্কেটিং দিয়ে তৈরি আমাদের কয়েকটি সফল ডিজিটাল প্রোডাক্ট।'
+              : 'Real digital platforms, commerce storefronts, and growth engines built for measurable business impact.'}
+          </p>
+        </div>
 
-        {/* Projects Grid (Staggered/Asymmetric) */}
-        <MotionDiv 
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 mb-20"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {projects.map((project, index) => (
-            <MotionDiv 
-              key={project.id} 
-              variants={itemVariants}
-              className={`group cursor-pointer flex flex-col ${index === 1 ? 'lg:translate-y-16' : ''}`}
-            >
-              <div className="relative w-full aspect-[16/10] rounded-[2rem] overflow-hidden mb-6 shadow-md group-hover:shadow-xl transition-all duration-700 border-4 border-white dark:border-[#262626]">
-                {/* Overlay for hover */}
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors z-10"></div>
-                
-                <Image 
-                  src={project.image} 
-                  alt={t(project.titleKey)} 
-                  width={800}
-                  height={500}
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-out"
-                />
-                
-                {/* Floating Action Button */}
-                <div className="absolute bottom-4 right-4 w-12 h-12 bg-white dark:bg-[#111111] rounded-xl flex items-center justify-center shadow-lg transform translate-y-20 group-hover:translate-y-0 transition-transform duration-500 z-20 group-hover:-rotate-12">
-                  <FiArrowRight className={`w-5 h-5 ${project.textColor}`} />
+        <div className="mt-8 md:mt-12 grid gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+          {projects.map((project) => (
+            <div key={project.id} className="card-3d-wrapper">
+              <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#F3D4E3] dark:border-white/10 bg-white/85 dark:bg-[#1B0C13]/85 backdrop-blur-md shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9467A]/60 hover:shadow-lift">
+                <div className="relative flex min-h-44 md:min-h-52 flex-col justify-between overflow-hidden rounded-t-lg bg-gradient-to-br from-[#210610] via-[#4A0E24] to-[#7A173A] p-3.5 md:p-4 text-white">
+                  <div className="pointer-events-none absolute inset-0 bg-eng-grid-36 opacity-[0.12]" />
+
+                  <div className="relative z-10 flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="size-2 rounded-full bg-[#F472B6]" />
+                      <span className="size-2 rounded-full bg-[#FCE7F3]/60" />
+                    </div>
+                    <span className="inline-flex size-6 items-center justify-center rounded-md border border-white/15 bg-white/10 text-white/80 transition-colors group-hover:border-[#FCE7F3]/50 group-hover:text-[#FCE7F3]">
+                      <FiArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+
+                  <div className="relative z-10 mt-3 flex items-center gap-2.5 rounded-lg border border-white/14 bg-white/[0.08] p-2.5 backdrop-blur-sm">
+                    <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-md bg-[#FCE7F3]">
+                      {project.icon}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="truncate font-heading text-xs font-semibold text-white">
+                        {project.title}
+                      </div>
+                      <div className="truncate text-[10px] text-white/65">
+                        {project.subtitle}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 mt-3 grid grid-cols-3 gap-2">
+                    <div className="h-9 rounded-md border border-white/10 bg-white/[0.07] p-1.5">
+                      <div className="h-1.5 w-8 rounded-full bg-white/30" />
+                      <div className="mt-1.5 h-1.5 w-5 rounded-full bg-white/15" />
+                    </div>
+                    <div className="h-9 rounded-md border border-white/10 bg-white/[0.07] p-1.5">
+                      <div className="h-1.5 w-7 rounded-full bg-white/30" />
+                      <div className="mt-1.5 h-1.5 w-6 rounded-full bg-white/15" />
+                    </div>
+                    <div className="flex h-9 items-center justify-center rounded-md border border-[#F472B6]/45 bg-[#F472B6]/20 px-1 text-center">
+                      <span className="text-[9px] font-bold text-[#FCE7F3] leading-tight">
+                        {project.metric}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/12">
+                    <div className={`h-full ${project.progress} rounded-full bg-gradient-to-r from-[#D9467A] to-[#FCE7F3]`} />
+                  </div>
                 </div>
-              </div>
-              
-              <div className="px-4">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className={`w-6 h-[2px] ${project.bgColor}`}></div>
-                  <h3 className="text-xl font-black text-[#262626] dark:text-white group-hover:text-[#9D224D] dark:group-hover:text-[#9D224D] transition-colors duration-300">
-                    {t(project.titleKey)}
+
+                <div className="flex flex-1 flex-col p-5 md:p-5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D9467A] dark:text-[#F472B6]">
+                    {project.category}
+                  </span>
+
+                  <h3 className="mt-1.5 font-heading text-lg font-semibold leading-6 text-[#1F0D15] dark:text-white transition-colors group-hover:text-[#9D224D] dark:group-hover:text-[#F472B6]">
+                    {project.title}
                   </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-[#5F4B54] dark:text-[#CBBAC2]">
+                    {project.desc}
+                  </p>
+
+                  <div className="mt-4 space-y-1.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.domainTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[#F3D4E3] dark:border-white/12 bg-[#FDF7FA] dark:bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-[#7A173A] dark:text-[#FCE7F3]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.deliverableTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-[#FCE7F3]/65 dark:bg-[#9D224D]/25 px-2.5 py-0.5 text-[11px] font-medium text-[#5F4B54] dark:text-white/80"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-auto pt-5">
+                    <Link
+                      href={project.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9D224D] dark:text-[#F472B6] transition-colors hover:text-[#7A173A] dark:hover:text-[#FCE7F3]"
+                    >
+                      <span>{language === 'bn' ? 'প্রজেক্ট দেখুন' : 'Explore Case Study'}</span>
+                      <FiArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
-                <p className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed pl-9 transition-colors duration-300">
-                  {t(project.descKey)}
-                </p>
-              </div>
-            </MotionDiv>
+              </article>
+            </div>
           ))}
-        </MotionDiv>
+        </div>
 
-        {/* Action Button */}
-        <MotionDiv 
-          className="flex justify-center mt-12 lg:mt-32"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-        >
-          <Link 
-            href="/projects" 
-            className="inline-flex items-center gap-3 px-10 py-5 rounded-full border-2 border-[#FCE7F3] dark:border-white/10 text-[#262626] dark:text-white font-black text-sm uppercase tracking-wider hover:border-[#262626] dark:hover:border-white hover:bg-[#262626] dark:hover:bg-white hover:text-white dark:hover:text-[#262626] transition-all duration-500 group shadow-md hover:shadow-xl"
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#9D224D] px-7 py-3.5 text-sm md:text-base font-semibold text-white shadow-[0_14px_34px_rgba(157,34,77,0.3)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#7A173A] hover:shadow-[0_18px_42px_rgba(157,34,77,0.42)] active:scale-[0.98]"
           >
-            {t('viewAllProjects')}
-            <span className="w-8 h-8 rounded-full bg-[#FCE7F3] dark:bg-[#262626] flex items-center justify-center group-hover:bg-[#9D224D] dark:group-hover:bg-[#9D224D] transition-colors duration-500">
-              <FiArrowRight className="w-4 h-4 text-[#262626] dark:text-white group-hover:text-white dark:group-hover:text-white transform group-hover:rotate-45 transition-all duration-500" />
-            </span>
+            <span>{t('viewAllProjects')}</span>
+            <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-        </MotionDiv>
-
+        </div>
       </div>
     </section>
   );

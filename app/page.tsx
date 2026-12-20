@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import Topbar from "@/components/layout/Topbar";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import AgencyWorkflow from "@/components/AgencyWorkflow";
 import SelectedWork from "@/components/SelectedWork";
+import FlagshipSolutions from "@/components/FlagshipSolutions";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import AgencyWorkflow from "@/components/AgencyWorkflow";
+import TechStack from "@/components/TechStack";
 import Leadership from "@/components/Leadership";
-import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
+import CTA from "@/components/CTA";
 import Footer from "@/components/layout/Footer";
-import { LanguageProvider } from "@/components/LanguageContext";
 import JsonLd from "@/components/seo/JsonLd";
+import { getServerLanguage } from "@/lib/i18n-server";
 
 export const metadata: Metadata = {
   title: {
@@ -98,24 +100,28 @@ const homeFaqSchema = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  const language = await getServerLanguage();
+
   return (
-    <LanguageProvider>
+    <>
       <JsonLd data={homeFaqSchema} />
-      <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#1a1a1a] text-[#262626] dark:text-white font-sans overflow-x-hidden transition-colors duration-300">
-        <Topbar />
-        <Navbar />
+      <div className="relative min-h-screen bg-[#FDF7FA] dark:bg-[#12090D] text-[#1F0D15] dark:text-white font-sans overflow-x-clip transition-colors duration-300">
+        <Navbar language={language} isHome />
         <main>
-          <Hero />
-          <Services />
-          <AgencyWorkflow />
-          <SelectedWork />
-          <Leadership />
-          <Testimonials />
-          <FAQ />
+          <Hero language={language} />
+          <Services language={language} />
+          <SelectedWork language={language} />
+          <FlagshipSolutions language={language} />
+          <WhyChooseUs language={language} />
+          <AgencyWorkflow language={language} />
+          <TechStack language={language} />
+          <Leadership language={language} />
+          <FAQ language={language} />
+          <CTA language={language} />
         </main>
-        <Footer />
+        <Footer language={language} />
       </div>
-    </LanguageProvider>
+    </>
   );
 }

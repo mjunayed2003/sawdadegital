@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Topbar from '@/components/layout/Topbar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { LanguageProvider } from '@/components/LanguageContext';
 import JsonLd from '@/components/seo/JsonLd';
-import { 
-  FaCode, FaVideo, FaBullhorn, FaPenNib, 
-  FaMagnifyingGlass, FaBriefcase, FaRobot, FaDesktop 
+import { getServerLanguage } from '@/lib/i18n-server';
+import {
+  FaCode,
+  FaVideo,
+  FaBullhorn,
+  FaPenNib,
+  FaMagnifyingGlass,
+  FaBriefcase,
+  FaDesktop,
 } from 'react-icons/fa6';
+import { LuSmartphone, LuZap } from 'react-icons/lu';
 import { FiArrowRight, FiCheck } from 'react-icons/fi';
 
 export const metadata: Metadata = {
@@ -48,7 +53,7 @@ const servicesCatalog = [
     desc: 'Native and cross-platform iOS & Android mobile applications engineered with React Native and Flutter.',
     descBn: 'iOS ও অ্যান্ড্রয়েড প্ল্যাটফর্মের জন্য ক্রস-প্ল্যাটফর্ম হাই-পারফরম্যান্স মোবাইল অ্যাপ্লিকেশন।',
     path: '/services/app-development',
-    icon: <FaRobot className="w-6 h-6" />,
+    icon: <LuSmartphone className="w-6 h-6" />,
     features: ['iOS & Android Cross-Platform', 'Fluid 60FPS UI', 'Secure API Integrations'],
   },
   {
@@ -142,29 +147,33 @@ const servicesSchema = {
   ],
 };
 
-export default function ServicesHubPage() {
+export default async function ServicesHubPage() {
+  const language = await getServerLanguage();
+
   return (
-    <LanguageProvider>
+    <>
       <JsonLd data={servicesSchema} />
       <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#111111] text-[#262626] dark:text-white font-sans overflow-x-hidden transition-colors duration-300">
-        <Topbar />
-        <Navbar />
+        <Navbar language={language} />
 
         <main className="relative pb-32">
-          {/* Header */}
-          <div className="relative z-10 pt-20 pb-16 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 pt-20 pb-16 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
             <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-6 uppercase shadow-sm">
-              <span className="text-[#9D224D] mr-2">⚡</span> FULL-SERVICE CAPABILITIES
+              <LuZap className="w-3.5 h-3.5 text-[#9D224D] mr-2" />{' '}
+              {language === 'bn' ? 'পূর্ণাঙ্গ ডিজিটাল সক্ষমতা' : 'FULL-SERVICE CAPABILITIES'}
             </div>
             <h1 className="text-4xl md:text-6xl font-black text-[#0f172a] dark:text-white tracking-tight mb-6">
-              Engineering Digital Success For Modern Brands
+              {language === 'bn'
+                ? 'আধুনিক ব্র্যান্ডের জন্য ডিজিটাল সাফল্যের ইঞ্জিনিয়ারিং'
+                : 'Engineering Digital Success For Modern Brands'}
             </h1>
             <p className="text-lg text-slate-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-              From high-performance software engineering to revenue-focused digital marketing and cinematic media, explore our end-to-end digital capabilities.
+              {language === 'bn'
+                ? 'উচ্চগতির সফটওয়্যার ইঞ্জিনিয়ারিং থেকে শুরু করে রেভিনিউ-ফোকাসড ডিজিটাল মার্কেটিং ও সিনেমাটিক মিডিয়া—আমাদের সব সেবা একসাথে দেখুন।'
+                : 'From high-performance software engineering to revenue-focused digital marketing and cinematic media, explore our end-to-end digital capabilities.'}
             </p>
           </div>
 
-          {/* Grid */}
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {servicesCatalog.map((item, idx) => (
@@ -178,14 +187,17 @@ export default function ServicesHubPage() {
                       {item.icon}
                     </div>
                     <h2 className="text-xl font-black text-[#0f172a] dark:text-white mb-3 group-hover:text-[#9D224D] transition-colors">
-                      {item.title}
+                      {language === 'bn' ? item.titleBn : item.title}
                     </h2>
                     <p className="text-sm text-slate-500 dark:text-gray-400 leading-relaxed mb-6">
-                      {item.desc}
+                      {language === 'bn' ? item.descBn : item.desc}
                     </p>
                     <ul className="space-y-2 mb-6 border-t border-slate-100 dark:border-white/10 pt-4">
                       {item.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-gray-300">
+                        <li
+                          key={fIdx}
+                          className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-gray-300"
+                        >
                           <FiCheck className="text-[#9D224D] flex-shrink-0" />
                           <span>{feat}</span>
                         </li>
@@ -194,7 +206,7 @@ export default function ServicesHubPage() {
                   </div>
 
                   <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-sm font-bold text-[#9D224D]">
-                    <span>Explore Service Details</span>
+                    <span>{language === 'bn' ? 'সার্ভিসের বিস্তারিত দেখুন' : 'Explore Service Details'}</span>
                     <FiArrowRight className="group-hover:translate-x-1.5 transition-transform" />
                   </div>
                 </Link>
@@ -203,8 +215,8 @@ export default function ServicesHubPage() {
           </div>
         </main>
 
-        <Footer />
+        <Footer language={language} />
       </div>
-    </LanguageProvider>
+    </>
   );
 }

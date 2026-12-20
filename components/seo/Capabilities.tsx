@@ -1,8 +1,5 @@
-"use client";
-
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useLanguage } from '@/components/LanguageContext';
+import React from 'react';
+import type { Language } from '@/lib/i18n';
 import { FaSearch } from 'react-icons/fa';
 import { 
   FaGoogle, 
@@ -12,11 +9,10 @@ import {
   FaCheck,
   FaArrowRight
 } from 'react-icons/fa6';
+import { LuZap, LuTarget, LuTrendingUp, LuLink2, LuMapPin, LuShoppingBag } from 'react-icons/lu';
 import Link from 'next/link';
 
-export default function Capabilities() {
-  const { language } = useLanguage();
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+export default function Capabilities({ language }: { language: Language }) {
 
   const capabilities = [
     {
@@ -30,7 +26,8 @@ export default function Capabilities() {
       rowSpan: "lg:row-span-2",
       isHero: true,
       tags: ['Core Web Vitals 99+', 'Schema Structured Data', 'Robots.txt & Sitemap', 'Mobile-First Indexing'],
-      metric: language === 'bn' ? '⚡ ৯৯+ এসইও স্কোর' : '⚡ 99+ Health Score',
+      metricIcon: <LuZap className="w-3.5 h-3.5" />,
+      metric: language === 'bn' ? '৯৯+ এসইও স্কোর' : '99+ Health Score',
     },
     {
       id: "google_ads",
@@ -43,7 +40,8 @@ export default function Capabilities() {
       rowSpan: "lg:row-span-1",
       isAccent: true,
       tags: ['Google Search Ads', 'Negative Keywords', 'Quality Score 9/10'],
-      metric: language === 'bn' ? '🎯 ১ নম্বর পজিশন' : '🎯 #1 Search Ad Rank',
+      metricIcon: <LuTarget className="w-3.5 h-3.5" />,
+      metric: language === 'bn' ? '১ নম্বর পজিশন' : '#1 Search Ad Rank',
     },
     {
       id: "keyword_strategy",
@@ -55,7 +53,8 @@ export default function Capabilities() {
       colSpan: "lg:col-span-1",
       rowSpan: "lg:row-span-1",
       tags: ['Topical Clusters', 'Search Intent Mapping', 'Competitor Gap Analysis'],
-      metric: language === 'bn' ? '📈 ৩৫০% ট্রাফিক বৃদ্ধি' : '📈 +350% Traffic',
+      metricIcon: <LuTrendingUp className="w-3.5 h-3.5" />,
+      metric: language === 'bn' ? '৩৫০% ট্রাফিক বৃদ্ধি' : '+350% Traffic',
     },
     {
       id: "backlink_building",
@@ -67,7 +66,8 @@ export default function Capabilities() {
       colSpan: "lg:col-span-1",
       rowSpan: "lg:row-span-1",
       tags: ['High DR 70+ Links', 'White-Hat PR Outreach', 'Zero Spam Links'],
-      metric: language === 'bn' ? '🔗 অথরিটি ব্যাকলিংক' : '🔗 Permanent Authority',
+      metricIcon: <LuLink2 className="w-3.5 h-3.5" />,
+      metric: language === 'bn' ? 'অথরিটি ব্যাকলিংক' : 'Permanent Authority',
     },
     {
       id: "local_seo",
@@ -79,7 +79,8 @@ export default function Capabilities() {
       colSpan: "lg:col-span-1",
       rowSpan: "lg:row-span-1",
       tags: ['Google Maps Top 3', 'Local Citations', 'Customer Review Systems'],
-      metric: language === 'bn' ? '📍 ম্যাপ প্যাক টপ ৩' : '📍 Maps 3-Pack Rank',
+      metricIcon: <LuMapPin className="w-3.5 h-3.5" />,
+      metric: language === 'bn' ? 'ম্যাপ প্যাক টপ ৩' : 'Maps 3-Pack Rank',
     },
     {
       id: "ecommerce_seo",
@@ -91,7 +92,8 @@ export default function Capabilities() {
       colSpan: "lg:col-span-1",
       rowSpan: "lg:row-span-1",
       tags: ['Product Rich Snippets', 'Merchant Center Sync', 'Frictionless Crawling'],
-      metric: language === 'bn' ? '🛍️ অরগানিক সেলস' : '🛍️ Organic Sales Flow',
+      metricIcon: <LuShoppingBag className="w-3.5 h-3.5" />,
+      metric: language === 'bn' ? 'অরগানিক সেলস' : 'Organic Sales Flow',
     }
   ];
 
@@ -104,11 +106,7 @@ export default function Capabilities() {
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
             className="max-w-2xl"
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest uppercase mb-4 shadow-sm">
@@ -125,13 +123,9 @@ export default function Capabilities() {
                 ? 'টেকনিক্যাল এসইও, কোয়ালিটি ব্যাকলিংক এবং টার্গেটেড গুগল বিজ্ঞাপনের মাধ্যমে স্থায়ী অর্গানিক ট্রাফিক নিশ্চিতকরণ।'
                 : 'White-hat SEO and precision Google Ads engineered to place your brand directly in front of active buyers.'}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <div
           >
             <Link 
               href="/contact" 
@@ -140,7 +134,7 @@ export default function Capabilities() {
               <span>{language === 'bn' ? 'ফ্রি এসইও অডিট নিন' : 'Request SEO Audit'}</span>
               <FaArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bento Grid */}
@@ -148,14 +142,8 @@ export default function Capabilities() {
           {capabilities.map((cap, idx) => {
             if (cap.isHero) {
               return (
-                <motion.div
+                <div
                   key={cap.id}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.08 }}
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  onMouseLeave={() => setHoveredIdx(null)}
                   className={`${cap.colSpan} ${cap.rowSpan} relative bg-gradient-to-br from-[#001F3F] via-[#091E3A] to-[#040D1A] rounded-[2.5rem] p-8 md:p-12 text-white shadow-2xl border border-white/10 overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-500 hover:border-[#9D224D]/50`}
                 >
                   <div className="absolute top-0 right-0 w-80 h-80 bg-[#9D224D]/15 rounded-full blur-[90px] pointer-events-none group-hover:bg-[#9D224D]/25 transition-all duration-700"></div>
@@ -165,7 +153,8 @@ export default function Capabilities() {
                       <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
                         {cap.icon}
                       </div>
-                      <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-white/10 backdrop-blur-md text-[#9D224D] border border-white/15">
+                      <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-white/10 backdrop-blur-md text-[#9D224D] border border-white/15">
+                        {cap.metricIcon}
                         {cap.metric}
                       </span>
                     </div>
@@ -191,20 +180,14 @@ export default function Capabilities() {
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
             }
 
             if (cap.isAccent) {
               return (
-                <motion.div
+                <div
                   key={cap.id}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.08 }}
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  onMouseLeave={() => setHoveredIdx(null)}
                   className={`${cap.colSpan} ${cap.rowSpan} relative bg-gradient-to-br from-[#9D224D] to-[#D96B00] rounded-[2rem] p-8 text-white shadow-xl border border-white/20 overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:shadow-2xl hover:shadow-[#9D224D]/20`}
                 >
                   <div className="relative z-10">
@@ -212,7 +195,8 @@ export default function Capabilities() {
                       <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
                         {cap.icon}
                       </div>
-                      <span className="text-[11px] font-bold bg-black/20 backdrop-blur-md px-3 py-1 rounded-full text-white">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-black/20 backdrop-blur-md px-3 py-1 rounded-full text-white">
+                        {cap.metricIcon}
                         {cap.metric}
                       </span>
                     </div>
@@ -233,19 +217,13 @@ export default function Capabilities() {
                       </span>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               );
             }
 
             return (
-              <motion.div
+              <div
                 key={cap.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.08 }}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
                 className={`${cap.colSpan} ${cap.rowSpan} relative bg-white dark:bg-[#1a1a1a] rounded-[2rem] p-8 shadow-md hover:shadow-xl border border-[#FCE7F3] dark:border-white/10 overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:border-[#9D224D]/40`}
               >
                 <div className="relative z-10">
@@ -253,7 +231,8 @@ export default function Capabilities() {
                     <div className="w-14 h-14 rounded-2xl bg-[#FAFAFA] dark:bg-[#262626] border border-[#FCE7F3] dark:border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       {cap.icon}
                     </div>
-                    <span className="text-[11px] font-mono font-bold bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full border border-gray-200 dark:border-white/10">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full border border-gray-200 dark:border-white/10">
+                      {cap.metricIcon}
                       {cap.metric}
                     </span>
                   </div>
@@ -274,7 +253,7 @@ export default function Capabilities() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

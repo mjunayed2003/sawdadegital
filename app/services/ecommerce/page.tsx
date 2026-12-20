@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Topbar from "@/components/layout/Topbar";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/ecommerce/Hero";
 import Capabilities from "@/components/ecommerce/Capabilities";
@@ -8,7 +7,7 @@ import SelectedWork from "@/components/SelectedWork";
 import Pricing from "@/components/ecommerce/Pricing";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/layout/Footer";
-import { LanguageProvider } from "@/components/LanguageContext";
+import { getServerLanguage } from "@/lib/i18n-server";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
@@ -74,23 +73,24 @@ const ecommerceSchema = {
   ],
 };
 
-export default function EcommercePage() {
+export default async function EcommercePage() {
+  const language = await getServerLanguage();
+
   return (
-    <LanguageProvider>
+    <>
       <JsonLd data={ecommerceSchema} />
       <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#111111] font-sans overflow-x-hidden text-[#262626] dark:text-white transition-colors duration-300">
-        <Topbar />
-        <Navbar />
+        <Navbar language={language} />
         <main>
-          <Hero />
-          <Capabilities />
-          <Process />
-          <SelectedWork />
-          <Pricing />
-          <FAQ />
+          <Hero language={language} />
+          <Capabilities language={language} />
+          <Process language={language} />
+          <SelectedWork language={language} />
+          <Pricing language={language} />
+          <FAQ language={language} />
         </main>
-        <Footer />
+        <Footer language={language} />
       </div>
-    </LanguageProvider>
+    </>
   );
 }

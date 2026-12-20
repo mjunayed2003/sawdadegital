@@ -2,83 +2,299 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FDF7FA;
+  --foreground: #1F0D15;
+  --dark-surface: #2A0815;
+  --brand-dark: #7A173A;
+  --brand-primary: #9D224D;
+  --brand-bright: #D9467A;
+  --accent-pop: #FCE7F3;
+  --accent-rose: #F472B6;
+  --border-light: #F3D4E3;
+  --text-muted: #5F4B54;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-darkSurface: var(--dark-surface);
+  --color-brandDark: var(--brand-dark);
+  --color-brandPrimary: var(--brand-primary);
+  --color-brandBright: var(--brand-bright);
+  --color-accentPop: var(--accent-pop);
+  --color-accentRose: var(--accent-rose);
+  --color-lightBg: var(--background);
+  --color-borderLight: var(--border-light);
+  --color-textMuted: var(--text-muted);
+  --font-sans: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #12090D;
+  --foreground: #FAF5F8;
+  --border-light: rgba(255, 255, 255, 0.1);
+  --text-muted: #CBBAC2;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
+.font-heading {
+  font-family: var(--font-heading), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sawda Digital Architectural Dark Surface */
+.bg-sawda-dark-band {
+  background:
+    radial-gradient(600px circle at 12% 10%, rgba(244, 114, 182, 0.2), transparent 55%),
+    radial-gradient(700px circle at 88% 15%, rgba(157, 34, 77, 0.36), transparent 60%),
+    linear-gradient(135deg, #210610 0%, #4A0E24 46%, #881B42 100%);
+}
+
+/* Engineering square grid overlay (42px Hero / 36px Process) */
+.bg-eng-grid-42 {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.bg-eng-grid-36 {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Hover micro-grid reveal inside tech stack cards */
+.bg-micro-grid-14 {
+  background-image:
+    linear-gradient(rgba(157, 34, 77, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 34, 77, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.dark .bg-micro-grid-14 {
+  background-image:
+    linear-gradient(rgba(244, 114, 182, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 114, 182, 0.1) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Dotted matrix frame for Orbital Process diagram */
+.bg-dot-matrix-18 {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Architectural Shadow System adapted to Sawda Burgundy ink */
+.shadow-soft {
+  box-shadow: 0 10px 30px rgba(42, 8, 21, 0.07);
+}
+.dark .shadow-soft {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.shadow-glass {
+  box-shadow: 0 10px 32px rgba(157, 34, 77, 0.22);
+}
+
+.shadow-lift {
+  box-shadow: 0 16px 42px rgba(42, 8, 21, 0.13);
+}
+
+.card-3d-wrapper {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Animations */
+@keyframes dock-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dock-rise {
+  animation: dock-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes spotlight-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+.spotlight-drift {
+  animation: spotlight-drift 20s ease-in-out infinite;
+}
+
+.spotlight-drift-slow {
+  animation: spotlight-drift 26s ease-in-out infinite reverse;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.float-gentle-reverse {
+  animation: float-gentle 7s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+@keyframes fade-up-soft {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-soft 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fade-up-soft 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up-soft 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.55;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 6s ease-in-out infinite;
+}
+
+/* Smooth CSS Grid Accordion (zero JS layout thrashing) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .float-gentle,
+  .float-gentle-reverse,
+  .spotlight-drift,
+  .spotlight-drift-slow,
+  .dock-rise,
+  .animate-pulse-soft,
+  .shimmer-border {
+    animation: none !important;
+  }
+}
+
+@keyframes border-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-border {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 114, 182, 0.65) 25%,
+    rgba(252, 231, 243, 0.9) 50%,
+    rgba(157, 34, 77, 0.7) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: border-shimmer 4s linear infinite;
+}
+
+/* Legacy utility classes retained for subpage compatibility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
-/* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Custom Thin Scrollbar */
 .thin-scrollbar::-webkit-scrollbar {
   height: 4px;
   width: 4px;
 }
 .thin-scrollbar::-webkit-scrollbar-track {
-  background: transparent; 
+  background: transparent;
 }
 .thin-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.4); 
+  background: rgba(157, 34, 77, 0.35);
   border-radius: 10px;
 }
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.8); 
+  background: rgba(157, 34, 77, 0.7);
 }
 .thin-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(156, 163, 175, 0.4) transparent;
+  scrollbar-color: rgba(157, 34, 77, 0.35) transparent;
 }
 
-/* Background grid and dot patterns */
 .bg-grid-dots {
-  background-image: radial-gradient(#334155 1.5px, transparent 1.5px);
+  background-image: radial-gradient(#9D224D 1px, transparent 1px);
   background-size: 30px 30px;
 }
 
 .bg-grid-dots-light {
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-image: radial-gradient(#e9c7d8 1px, transparent 1px);
   background-size: 30px 30px;
-}
-
-.bg-grid-isometric {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.92304845413264' viewBox='0 0 60 103.92304845413264' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 103.92304845413264L60 86.60254037844386L60 51.96152422706632L30 34.64101615137754L0 51.96152422706632L0 86.60254037844386ZM30 51.96152422706632L60 34.64101615137754L60 0L30 -17.32050807568877L0 0L0 34.64101615137754Z' fill='none' stroke='%23e5e7eb' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 120px 207.846px;
 }
 
 .animate-ping-slow {
   animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
-

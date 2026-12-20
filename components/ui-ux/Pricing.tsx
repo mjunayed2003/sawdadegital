@@ -1,10 +1,11 @@
 import React from 'react';
 import ServicePackages from '@/components/expertise/ServicePackages';
+import type { Language } from '@/lib/i18n';
 
-export default function Pricing() {
+export default function Pricing({ language }: { language: Language }) {
   return (
     <div id="pricing">
-      <ServicePackages initialCategory="ui-ux" hideCategories={true} />
+      <ServicePackages language={language} initialCategory="ui-ux" hideCategories={true} />
     </div>
   );
 }

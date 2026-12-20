@@ -1,189 +1,122 @@
-"use client";
 import React from 'react';
-import { Variants } from 'framer-motion';
-import { useLanguage } from '@/components/LanguageContext';
-import { useSafeMotion } from '@/components/ui/SafeMotion';
-import { FiArrowRight } from 'react-icons/fi';
-import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
-import { FaXTwitter, FaCrown, FaLaptopCode, FaChartPie, FaBullseye, FaShopify, FaBullhorn } from 'react-icons/fa6';
 import Link from 'next/link';
 import Image from 'next/image';
+import { FiArrowRight } from 'react-icons/fi';
+import { FaCrown, FaLaptopCode, FaChartPie, FaShopify } from 'react-icons/fa6';
+import { getTranslator, type Language } from '@/lib/i18n';
 
 const teamMembers = [
   {
     id: 1,
     name: 'Md Khairul Bashar',
     roleKey: 'roleFounder',
-    initials: 'KB',
     image: '/team-member/MdKhairulBashar1.jpeg',
     objectPosition: '',
     tag: 'Executive Lead',
-    accentColor: 'from-amber-500 to-orange-600',
-    tagColor: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/40',
-    glowColor: 'group-hover:border-amber-500/40 group-hover:shadow-amber-500/10',
-    badgeIcon: <FaCrown className="w-3.5 h-3.5 text-amber-500" />,
-    avatarGradient: 'from-amber-400 via-orange-500 to-amber-600',
+    badgeIcon: <FaCrown className="w-3 h-3" />,
   },
   {
     id: 2,
     name: 'Md Junayed',
     roleKey: 'roleCoFounder',
-    initials: 'MJ',
     image: '/team-member/junayed.jpeg',
-    objectPosition: 'object-[center_15%] scale-[1]',
-    tag: 'Web & Technology',
-    accentColor: 'from-blue-500 to-indigo-600',
-    tagColor: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/40',
-    glowColor: 'group-hover:border-blue-500/40 group-hover:shadow-blue-500/10',
-    badgeIcon: <FaLaptopCode className="w-3.5 h-3.5 text-blue-500" />,
-    avatarGradient: 'from-blue-400 via-indigo-500 to-cyan-500',
+    objectPosition: 'object-[center_15%]',
+    tag: 'AI & Engineering',
+    badgeIcon: <FaLaptopCode className="w-3 h-3" />,
   },
   {
     id: 3,
     name: 'Md Mohibullah Islam Reza',
     roleKey: 'roleStrategist',
-    initials: 'MR',
     image: '/team-member/reza2.jpeg',
     objectPosition: 'object-top',
-    tag: 'Market & Strategy',
-    accentColor: 'from-emerald-500 to-teal-600',
-    tagColor: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/40',
-    glowColor: 'group-hover:border-emerald-500/40 group-hover:shadow-emerald-500/10',
-    badgeIcon: <FaChartPie className="w-3.5 h-3.5 text-emerald-500" />,
-    avatarGradient: 'from-emerald-400 via-teal-500 to-green-600',
+    tag: 'Strategy & Growth',
+    badgeIcon: <FaChartPie className="w-3 h-3" />,
   },
   {
     id: 4,
     name: 'Md Asfier Rahman Marjan',
     roleKey: 'roleWebShopify',
-    initials: 'AM',
     image: '/team-member/MdAsfierRahmanMarjan.jpeg',
-    objectPosition: 'object-[center_15%] scale-[1.1]',
-    tag: 'Wix, WordPress & Shopify',
-    accentColor: 'from-rose-500 to-pink-600',
-    tagColor: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800/40',
-    glowColor: 'group-hover:border-rose-500/40 group-hover:shadow-rose-500/10',
-    badgeIcon: <FaShopify className="w-3.5 h-3.5 text-rose-500" />,
-    avatarGradient: 'from-rose-400 via-pink-500 to-purple-600',
-  }
+    objectPosition: 'object-[center_15%]',
+    tag: 'Web & Shopify',
+    badgeIcon: <FaShopify className="w-3 h-3" />,
+  },
 ];
 
-export default function Leadership() {
-  const { t } = useLanguage();
-  const { MotionDiv } = useSafeMotion();
+interface LeadershipProps {
+  language: Language;
+}
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
-      transition: { staggerChildren: 0.12 } 
-    }
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-  };
+export default function Leadership({ language }: LeadershipProps) {
+  const t = getTranslator(language);
 
   return (
-    <section className="py-24 bg-[#FAFAFA] dark:bg-[#1a1a1a] relative overflow-hidden transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <MotionDiv 
-          className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white dark:bg-[#262626] border border-[#FCE7F3] dark:border-white/10 text-[#9D224D] text-[10px] font-black tracking-[0.2em] mb-4 uppercase shadow-sm transition-colors duration-300">
-              <span className="w-2 h-2 rounded-full bg-[#9D224D] mr-2"></span>
-              {t('leadership')}
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[#262626] dark:text-white tracking-tight leading-[1.1] transition-colors duration-300">
-              {t('meetExperts')}
-            </h2>
-          </div>
-          
-          <Link 
-            href="/expertise" 
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white dark:bg-[#1a1a1a] border border-[#FCE7F3] dark:border-white/10 text-[#262626] dark:text-white font-bold text-sm hover:border-[#262626] dark:hover:border-white hover:bg-[#262626] dark:hover:bg-white hover:text-white dark:hover:text-[#262626] transition-all duration-300 group shadow-sm flex-shrink-0"
-          >
-            {t('meetFullTeam')}
-            <FiArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </MotionDiv>
+    <section
+      id="team"
+      className="relative bg-white/60 dark:bg-white/[0.02] py-16 md:py-24 transition-colors duration-300"
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9467A]/35 to-transparent" />
 
-        {/* Team Grid */}
-        <MotionDiv 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9467A] dark:text-[#F472B6]">
+            {t('leadership')}
+          </p>
+          <h2 className="mt-3 font-heading text-2xl sm:text-3xl md:text-[40px] font-semibold leading-tight tracking-[-0.02em] text-[#1F0D15] dark:text-white text-balance">
+            {t('meetExperts')}
+          </h2>
+          <p className="mt-4 text-sm sm:text-base md:text-lg leading-7 text-[#5F4B54] dark:text-[#CBBAC2]">
+            {language === 'bn'
+              ? 'অভিজ্ঞ সফটওয়্যার ইঞ্জিনিয়ার, ডিজাইনার ও গ্রোথ স্ট্র্যাটেজিস্টদের সমন্বয়ে গঠিত আমাদের লিডারশিপ টিম।'
+              : 'Meet the engineers, strategists, and digital specialists guiding every Sawda Digital project.'}
+          </p>
+        </div>
+
+        <div className="mt-8 md:mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
           {teamMembers.map((member) => (
-            <MotionDiv 
-              key={member.id} 
-              variants={itemVariants}
-              whileHover={{ y: -8 }}
-              className={`relative bg-white/90 dark:bg-[#202020]/90 backdrop-blur-xl rounded-[2.25rem] p-5 text-center border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-2xl ${member.glowColor} transition-all duration-500 flex flex-col items-center justify-between group overflow-hidden`}
-            >
-              {/* Ambient Glow in Card Background */}
-              <div className={`absolute -top-16 -right-16 w-36 h-36 bg-gradient-to-br ${member.accentColor} rounded-full blur-3xl opacity-10 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none`} />
+            <div key={member.id} className="card-3d-wrapper">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-[#F3D4E3] dark:border-white/10 bg-white/85 dark:bg-[#1B0C13]/85 p-5 text-center backdrop-blur-md shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9467A]/60 hover:shadow-lift">
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7A173A] via-[#9D224D] to-[#F472B6] opacity-85 group-hover:opacity-100" />
 
-              {/* Top Tag */}
-              <div className="w-full flex items-center justify-between mb-3">
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border ${member.tagColor}`}>
-                  {member.badgeIcon}
-                  {member.tag}
-                </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Active" />
-              </div>
-
-              {/* Dynamic Gradient Monogram Avatar */}
-              <div className="relative mb-3">
-                <div className="relative p-1.5 rounded-[2.7rem] bg-gradient-to-b from-white dark:from-white/20 to-slate-100 dark:to-white/5 border border-slate-200/60 dark:border-white/10 shadow-md group-hover:shadow-xl transition-all duration-500">
-                  <div className={`w-44 h-44 lg:w-48 lg:h-48 rounded-[2.5rem] bg-gradient-to-br ${member.avatarGradient} flex items-center justify-center shadow-inner relative overflow-hidden group-hover:scale-[1.03] transition-transform duration-500`}>
-                    {member.image ? (
-                      <Image src={member.image} alt={member.name} width={200} height={200} className={`w-full h-full object-cover ${member.objectPosition || 'object-center'}`} />
-                    ) : (
-                      <>
-                        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]" />
-                        <div className="absolute -top-6 -left-6 w-16 h-16 bg-white/30 rounded-full blur-md" />
-                        <span className="text-4xl font-black text-white tracking-wider drop-shadow-md">
-                          {member.initials}
-                        </span>
-                      </>
-                    )}
-                  </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F3D4E3] dark:border-[#F472B6]/30 bg-[#FCE7F3]/70 dark:bg-[#9D224D]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#7A173A] dark:text-[#FCE7F3]">
+                    {member.badgeIcon}
+                    {member.tag}
+                  </span>
+                  <span className="size-2 rounded-full bg-[#9D224D] dark:bg-[#F472B6]" />
                 </div>
-              </div>
 
-              {/* Member Info */}
-              <div className="w-full flex-1 flex flex-col items-center">
-                <h3 className="text-lg font-extrabold text-[#262626] dark:text-white tracking-tight mb-1.5 group-hover:text-[#9D224D] transition-colors duration-300">
+                <div className="mx-auto mt-5 relative h-36 w-36 overflow-hidden rounded-2xl border border-[#F3D4E3] dark:border-white/15 bg-[#FDF7FA] dark:bg-[#2A0815] shadow-sm">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    width={180}
+                    height={180}
+                    className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${member.objectPosition || 'object-center'}`}
+                  />
+                </div>
+
+                <h3 className="mt-4 font-heading text-lg font-semibold text-[#1F0D15] dark:text-white transition-colors group-hover:text-[#9D224D] dark:group-hover:text-[#F472B6]">
                   {member.name}
                 </h3>
-                <p className="text-xs font-bold text-[#9D224D] dark:text-[#C94B73] tracking-wide mb-1 min-h-[32px] flex items-center justify-center text-center">
+                <p className="mt-1 text-xs font-medium leading-5 text-[#5F4B54] dark:text-[#CBBAC2]">
                   {t(member.roleKey)}
                 </p>
-              </div>
-
-              {/* Bottom Actions & Socials */}
-              <div className="w-full pt-1.5 border-t border-slate-100 dark:border-white/5 flex items-center justify-center gap-2">
-                <a href="#" className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-white hover:bg-[#9D224D] flex items-center justify-center transition-all duration-300 hover:scale-110">
-                  <FaLinkedinIn className="w-3.5 h-3.5" />
-                </a>
-                <a href="#" className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-white hover:bg-[#9D224D] flex items-center justify-center transition-all duration-300 hover:scale-110">
-                  <FaXTwitter className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </MotionDiv>
+              </article>
+            </div>
           ))}
-        </MotionDiv>
+        </div>
 
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/expertise"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#F3D4E3] dark:border-white/15 bg-white/85 dark:bg-white/[0.06] px-6 py-3 text-sm font-semibold text-[#7A173A] dark:text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-[#9D224D] hover:bg-[#9D224D] hover:text-white"
+          >
+            <span>{t('meetFullTeam')}</span>
+            <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </section>
   );

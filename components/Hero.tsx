@@ -1,170 +1,271 @@
-"use client";
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { FiSearch, FiArrowRight } from 'react-icons/fi';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useSafeMotion } from '@/components/ui/SafeMotion';
-import { useLanguage } from '@/components/LanguageContext';
-import DynamicCosmicBackground from '@/components/ui/DynamicCosmicBackground';
+import { FiArrowRight, FiCheck, FiTrendingUp, FiLayers, FiZap, FiActivity, FiShoppingBag, FiCpu, FiGlobe } from 'react-icons/fi';
+import { LuLayers, LuLayoutDashboard } from 'react-icons/lu';
+import { getTranslator, type Language } from '@/lib/i18n';
 
-const demoImages = [
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
-  "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80",
-  "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80",
-  "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80"
-];
+interface HeroProps {
+  language: Language;
+}
 
-export default function Hero() {
-  const { t } = useLanguage();
-  const { MotionDiv, MotionH1, MotionP, mounted } = useSafeMotion();
-  const [imgIndex, setImgIndex] = useState(0);
+export default function Hero({ language }: HeroProps) {
+  const t = getTranslator(language);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setImgIndex((prev) => (prev + 1) % demoImages.length);
-    }, 5000); // Calm 5 seconds interval
-    return () => clearInterval(timer);
-  }, []);
+  const capabilityPills = [
+    language === 'bn' ? 'কাস্টম ওয়েব ও অ্যাপস' : 'Custom Web & Mobile Apps',
+    language === 'bn' ? 'ডেটা-ড্রিভেন এসইও ও অ্যাডস' : 'Data-Driven SEO & Ads',
+    language === 'bn' ? 'স্কেলেবল ব্র্যান্ড গ্রোথ' : 'Scalable Brand Systems',
+  ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
-  };
+  const miniStats = [
+    {
+      value: '8+',
+      label: language === 'bn' ? 'কোর ডিজিটাল সার্ভিস' : 'Core Service Areas',
+    },
+    {
+      value: '100%',
+      label: language === 'bn' ? 'কাস্টম ইঞ্জিনিয়ার্ড' : 'Custom-Built Solutions',
+    },
+    {
+      value: 'ROI+',
+      label: language === 'bn' ? 'বিজনেস-ফার্স্ট ডেলিভারি' : 'Growth-First Delivery',
+    },
+  ];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
+  const kpiCards = [
+    {
+      icon: <FiTrendingUp className="w-4 h-4 text-[#FCE7F3]" />,
+      value: '+240%',
+      label: language === 'bn' ? 'সেলস গ্রোথ' : 'Avg. Conversion Lift',
+      barWidth: 'w-14',
+    },
+    {
+      icon: <FiZap className="w-4 h-4 text-[#F472B6]" />,
+      value: '98/100',
+      label: language === 'bn' ? 'পেজস্পিড স্কোর' : 'Core Web Vitals',
+      barWidth: 'w-12',
+    },
+    {
+      icon: <FiLayers className="w-4 h-4 text-[#FCE7F3]" />,
+      value: '120+',
+      label: language === 'bn' ? 'ডেলিভার্ড প্রজেক্ট' : 'Projects Shipped',
+      barWidth: 'w-11',
+    },
+    {
+      icon: <FiActivity className="w-4 h-4 text-[#F472B6]" />,
+      value: 'Live',
+      label: language === 'bn' ? 'গ্রোথ অ্যানালিটিক্স' : 'Growth Ops Active',
+      barWidth: 'w-10',
+    },
+  ];
+
+  const liveModules = [
+    {
+      icon: <FiCpu className="w-4 h-4 text-[#FCE7F3]" />,
+      title: language === 'bn' ? 'ওয়েব ও মোবাইল ইঞ্জিন' : 'Web & Mobile Engineering',
+      desc: language === 'bn' ? 'Next.js, React Native ও কাস্টম ই-কমার্স আর্কিটেকচার' : 'Next.js, React Native & high-converting commerce stacks',
+      status: '99.9%',
+    },
+    {
+      icon: <FiGlobe className="w-4 h-4 text-[#F472B6]" />,
+      title: language === 'bn' ? 'এসইও ও পারফরম্যান্স অ্যাডস' : 'SEO & Performance Marketing',
+      desc: language === 'bn' ? 'গুগল ১ম পেজ র‍্যাঙ্কিং, মেটা ও গুগল অ্যাডস ফানেল' : 'Page-1 Google rankings, Meta & Google Ads scaling',
+      status: 'Active',
+    },
+    {
+      icon: <FiShoppingBag className="w-4 h-4 text-[#FCE7F3]" />,
+      title: language === 'bn' ? 'ব্র্যান্ডিং ও ইউআই/ইউএক্স স্টুডিও' : 'UI/UX & Brand Production',
+      desc: language === 'bn' ? 'কনভার্শন-ফার্স্ট ফিগমা সিস্টেম ও সিনেমাটিক মিডিয়া' : 'Conversion-first Figma systems & commercial media',
+      status: 'Synced',
+    },
+  ];
 
   return (
-    <section className="relative bg-transparent py-16 md:py-24 overflow-hidden min-h-[85vh] flex items-center">
-      {/* Dynamic Cosmic Running Colors & Rotating Stars */}
-      <DynamicCosmicBackground />
+    <section className="relative overflow-hidden bg-sawda-dark-band text-white">
+      <div className="pointer-events-none absolute inset-0 bg-eng-grid-42 opacity-[0.14]" />
+      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#F472B6]/20 blur-3xl spotlight-drift" />
+      <div className="pointer-events-none absolute top-1/4 -right-24 h-96 w-96 rounded-full bg-[#9D224D]/45 blur-3xl spotlight-drift-slow" />
 
-      {/* Subtle Background Pattern */}
-      <div className="absolute inset-0 z-0 bg-grid-dots opacity-30 pointer-events-none"></div>
-      
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
-          
-          {/* Left Content */}
-          <MotionDiv 
-            className="max-w-2xl"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <MotionDiv variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/40 dark:border-white/10 text-[#262626] dark:text-white text-sm font-bold mb-8 shadow-sm transition-colors duration-300">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#9D224D] animate-pulse"></span>
-              {t('discoverTop')}
-            </MotionDiv>
-            
-            <MotionH1 variants={itemVariants} className="text-5xl md:text-6xl lg:text-[70px] font-black text-[#262626] dark:text-white tracking-tight leading-[1.1] transition-colors duration-300">
-              {t('unlockYour')} <br />
-              {t('brands')} <span className="relative inline-block text-white px-4 py-1 mt-2 bg-[#9D224D] rounded-2xl -rotate-2 transform shadow-md">{t('potential')}</span>
-            </MotionH1>
-            
-            <MotionP variants={itemVariants} className="mt-8 text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed font-medium transition-colors duration-300">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-[1fr_0.95fr] lg:min-h-[calc(100vh-2rem)] pt-24 pb-16 sm:pt-28 lg:py-24">
+          {/* Left Column */}
+          <div className="max-w-2xl animate-fade-up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-white/90 backdrop-blur-md">
+              <LuLayers className="w-3.5 h-3.5 text-[#F472B6]" />
+              <span>
+                {language === 'bn'
+                  ? 'ওয়েব ও অ্যাপ • ডিজিটাল মার্কেটিং • এসইও ও ব্র্যান্ডিং'
+                  : 'Web & Apps • Digital Marketing • SEO & Brand Systems'}
+              </span>
+            </div>
+
+            <h1 className="mt-6 font-heading text-[2.2rem] sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-[-0.02em] text-white">
+              {t('unlockYour')} {t('brands')}{' '}
+              <span className="bg-gradient-to-r from-[#FCE7F3] via-[#F9A8D4] to-[#F472B6] bg-clip-text text-transparent">
+                {t('potential')}
+              </span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm sm:text-lg leading-7 sm:leading-8 text-white/78">
               {t('heroDesc')}
-            </MotionP>
+            </p>
 
-            {/* Action Area */}
-            <MotionDiv variants={itemVariants} className="mt-10 flex flex-col sm:flex-row gap-5">
-              <button className="flex-1 bg-[#262626] dark:bg-[#111111] hover:bg-[#9D224D] dark:hover:bg-[#9D224D] text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 shadow-[0_8px_20px_-6px_rgba(38,38,38,0.5)] dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)] hover:shadow-[0_8px_20px_-6px_rgba(255,127,17,0.5)] hover:-translate-y-1 flex items-center justify-center gap-2">
-                <FiSearch className="w-5 h-5" />
-                {t('findAgency')}
-              </button>
-              <button className="flex-1 bg-white dark:bg-[#1a1a1a] hover:bg-[#FCE7F3] dark:hover:bg-[#262626] border-2 border-[#FCE7F3] dark:border-white/10 text-[#262626] dark:text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 group">
-                {t('contactUs')}
-                <FiArrowRight className="w-5 h-5 text-[#334155] group-hover:translate-x-1 transition-transform" />
-              </button>
-            </MotionDiv>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FCE7F3] px-6 py-3.5 md:px-7 md:py-3.5 text-sm md:text-base font-semibold text-[#2A0815] shadow-[0_18px_44px_rgba(244,114,182,0.32)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_22px_52px_rgba(244,114,182,0.48)] active:scale-[0.98]"
+              >
+                <span>{language === 'bn' ? 'ফ্রি কনসালটেশন নিন' : 'Get a Free Consultation'}</span>
+                <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
 
-            {/* Popular Categories */}
-            <MotionDiv variants={itemVariants} className="mt-12">
-              <p className="text-sm font-bold text-gray-400 mb-4 uppercase tracking-widest">{t('popularServices')}</p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { key: 'digitalMarketing', label: t('digitalMarketing') },
-                  { key: 'seoServices', label: t('seoServices') },
-                  { key: 'webDevelopment', label: t('webDevelopment') },
-                  { key: 'branding', label: t('branding') }
-                ].map((category, idx) => (
-                  <MotionDiv 
-                    key={category.key}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.8 + (idx * 0.1) }}
-                  >
-                    <Link
-                      href="/expertise"
-                      className="text-xs font-bold text-[#262626] dark:text-white bg-white dark:bg-[#1a1a1a] border border-[#FCE7F3] dark:border-white/10 hover:border-[#334155] dark:hover:border-white/30 hover:bg-[#262626] dark:hover:bg-[#262626] hover:text-white px-4 py-2 rounded-xl transition-colors shadow-sm block duration-300"
-                    >
-                      {category.label}
-                    </Link>
-                  </MotionDiv>
-                ))}
-              </div>
-            </MotionDiv>
-          </MotionDiv>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/22 bg-white/8 px-6 py-3.5 md:px-7 md:py-3.5 text-sm md:text-base font-semibold text-white backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#F472B6]/70 hover:bg-white/14 active:scale-[0.98]"
+              >
+                <span>{language === 'bn' ? 'আমাদের সার্ভিস দেখুন' : 'Explore Services'}</span>
+              </Link>
+            </div>
 
-          {/* Right Content - Demo Image Slider */}
-          {mounted && (
-            <motion.div 
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="relative hidden lg:block h-[600px] w-full"
-            >
-              {/* Background Glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] bg-[#FCE7F3] dark:bg-[#262626] rounded-full blur-3xl opacity-60 transition-colors duration-300"></div>
-              
-              {/* Main Image Container */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[480px] z-20">
-                <div className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500 bg-[#FCE7F3]">
-                  <AnimatePresence mode="popLayout">
-                    <motion.img 
-                      key={imgIndex}
-                      src={demoImages[imgIndex]} 
-                      alt="Creative team working" 
-                      className="absolute inset-0 w-full h-full object-cover"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 1, ease: "easeInOut" }}
-                    />
-                  </AnimatePresence>
-                </div>
-                
-                {/* Decorative Accent Card */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
-                  className="absolute -bottom-6 -left-6 bg-white dark:bg-[#262626] p-4 rounded-2xl shadow-xl border border-[#FCE7F3] dark:border-white/10 flex items-center gap-4 z-30 transition-colors duration-300"
+            <div className="mt-7 flex flex-wrap gap-2">
+              {capabilityPills.map((pill, idx) => (
+                <div
+                  key={idx}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/88 backdrop-blur-sm"
                 >
-                  <div className="w-10 h-10 bg-[#9D224D]/10 rounded-full flex items-center justify-center">
-                    <div className="w-3.5 h-3.5 bg-[#9D224D] rounded-full"></div>
-                  </div>
-                  <div>
-                    <div className="text-[#262626] dark:text-white font-bold text-sm transition-colors duration-300">{t('topRated')}</div>
-                    <div className="text-gray-500 dark:text-gray-400 text-xs transition-colors duration-300">{t('agenciesWorldwide')}</div>
-                  </div>
-                </motion.div>
-              </div>
+                  <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#F472B6]/25 text-[#FCE7F3]">
+                    <FiCheck className="w-2.5 h-2.5" />
+                  </span>
+                  <span>{pill}</span>
+                </div>
+              ))}
+            </div>
 
-              {/* Subtle Decorative Accents */}
-              <div 
-                className="absolute top-12 right-12 w-24 h-24 bg-[#9D224D]/50 rounded-3xl -rotate-12 shadow-sm opacity-50 z-10"
-              />
-              <div 
-                className="absolute bottom-24 right-4 w-12 h-12 bg-[#334155]/50 rounded-full shadow-sm opacity-50 z-10"
-              />
-            </motion.div>
-          )}
-          
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              {miniStats.map((stat, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-white/12 bg-white/[0.06] px-3.5 py-3 backdrop-blur-md"
+                >
+                  <div className="font-heading text-lg sm:text-xl font-bold text-[#FCE7F3]">
+                    {stat.value}
+                  </div>
+                  <div className="mt-0.5 text-[11px] sm:text-xs text-white/70">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column: Glass Command Console Mockup */}
+          <div className="relative animate-fade-up-delay-1">
+            <div className="hidden sm:flex float-gentle absolute -left-5 -top-5 z-20 items-center gap-2.5 rounded-xl border border-white/20 bg-[#2A0815]/90 px-3.5 py-2.5 backdrop-blur-xl shadow-[0_14px_35px_rgba(0,0,0,0.35)]">
+              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-[#9D224D] text-[#FCE7F3]">
+                <FiShoppingBag className="w-4 h-4" />
+              </span>
+              <div>
+                <div className="text-xs font-semibold text-white">
+                  {language === 'bn' ? 'ই-কমার্স' : 'E-Commerce'}
+                </div>
+                <div className="text-[11px] text-[#F9A8D4]">
+                  {language === 'bn' ? 'অর্ডার সিঙ্কড' : 'Orders synced'}
+                </div>
+              </div>
+            </div>
+
+            <div className="hidden sm:flex float-gentle-reverse absolute -bottom-5 -right-4 z-20 items-center gap-3 rounded-xl border border-white/20 bg-[#2A0815]/92 px-4 py-2.5 backdrop-blur-xl shadow-[0_14px_35px_rgba(0,0,0,0.35)]">
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-white/60">
+                  {language === 'bn' ? 'গ্রোথ হেলথ' : 'Growth Health'}
+                </div>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-heading text-base font-bold text-[#FCE7F3]">98%</span>
+                  <span className="text-[11px] text-[#F9A8D4]">
+                    {language === 'bn' ? 'ক্যাম্পেইন সচল' : 'Campaigns active'}
+                  </span>
+                </div>
+              </div>
+              <span className="size-2.5 rounded-full bg-[#F472B6] shadow-[0_0_12px_#F472B6] animate-pulse" />
+            </div>
+
+            <div className="group relative rounded-2xl sm:rounded-3xl border border-white/14 bg-white/[0.04] p-3 sm:p-5 backdrop-blur-3xl shadow-[0_24px_70px_rgba(0,0,0,0.38),inset_0_1px_2px_rgba(255,255,255,0.16)]">
+              <div className="rounded-2xl border border-white/10 bg-[#1B050E]/85 p-3.5 sm:p-5 backdrop-blur-md">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                  <div className="flex items-center gap-3">
+                    <div className="inline-flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#9D224D] to-[#D9467A] text-white shadow-glass">
+                      <LuLayoutDashboard className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-heading text-sm font-semibold text-white">
+                        Sawda Command
+                      </div>
+                      <div className="text-[11px] text-white/60">
+                        {language === 'bn' ? 'ডিজিটাল গ্রোথ ও ইঞ্জিনিয়ারিং লেয়ার' : 'Digital growth & engineering layer'}
+                      </div>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F472B6]/45 bg-[#F472B6]/15 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#FCE7F3]">
+                    <span className="size-1.5 rounded-full bg-[#F472B6] animate-pulse" />
+                    LIVE
+                  </span>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+                  {kpiCards.map((kpi, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-white/10 bg-white/[0.045] p-3 transition-colors hover:border-[#F472B6]/40 hover:bg-white/[0.07]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex size-8 items-center justify-center rounded-lg bg-[#9D224D]/45 border border-white/10">
+                          {kpi.icon}
+                        </span>
+                        <span className="h-1.5 w-16 overflow-hidden rounded-full bg-white/10">
+                          <span className={`block h-full ${kpi.barWidth} rounded-full bg-gradient-to-r from-[#D9467A] to-[#FCE7F3]`} />
+                        </span>
+                      </div>
+                      <div className="mt-3 font-heading text-lg sm:text-xl font-bold text-white">
+                        {kpi.value}
+                      </div>
+                      <div className="text-[11px] text-white/65">{kpi.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 grid gap-2.5">
+                  {liveModules.map((mod, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-3.5 py-2.5 transition-colors hover:border-[#F472B6]/35 hover:bg-white/[0.06]"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="inline-flex size-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#9D224D]/40 border border-white/10">
+                          {mod.icon}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="truncate font-heading text-xs sm:text-sm font-semibold text-white">
+                            {mod.title}
+                          </div>
+                          <div className="truncate text-[11px] text-white/60">
+                            {mod.desc}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="flex-shrink-0 rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-[#FCE7F3]">
+                        {mod.status}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FDF7FA] dark:from-[#12090D] to-transparent" />
     </section>
   );
 }
