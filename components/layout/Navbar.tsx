@@ -20,6 +20,7 @@ export default function Navbar({ language, isHome = false }: NavbarProps) {
     { href: '/#process', label: language === 'bn' ? 'প্রসেস' : 'Process', matchMode: 'hash' },
     { href: '/pricing', label: t('pricing'), matchMode: 'prefix' },
     { href: '/expertise', label: language === 'bn' ? 'টিম' : 'Team', matchMode: 'team' },
+    { href: '/contact', label: t('contact'), matchMode: 'exact' },
   ];
 
   const startShortLabel = language === 'bn' ? 'শুরু' : 'Start';

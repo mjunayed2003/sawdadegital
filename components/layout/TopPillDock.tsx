@@ -51,21 +51,20 @@ export default function TopPillDock({
       aria-label="Primary Navigation"
       className="pointer-events-auto dock-rise flex w-full max-w-[460px] items-center gap-1 rounded-full border border-[#9D224D]/22 dark:border-[#F472B6]/25 bg-white/88 dark:bg-[#1B0A11]/92 p-1 sm:p-1.5 backdrop-blur-2xl shadow-[0_14px_40px_rgba(157,34,77,0.18)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.45)] lg:w-max lg:max-w-none lg:gap-1"
     >
-      {/* Left Hero CTA Pill */}
+      {/* Left Hero CTA Pill (hidden on tiny phones where Contact link is shown directly) */}
       <Link
         href="/contact"
         onClick={() => setHash('')}
-        className="group relative inline-flex h-9 sm:h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#9D224D] via-[#B8295B] to-[#7A173A] px-3 sm:px-4 text-[11px] min-[380px]:text-xs sm:text-sm font-bold text-white shadow-[0_10px_24px_rgba(157,34,77,0.35)] ring-1 ring-[#F472B6]/45 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(157,34,77,0.5)] active:scale-[0.98] whitespace-nowrap"
+        className="group relative hidden sm:inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#9D224D] via-[#B8295B] to-[#7A173A] px-4 text-xs sm:text-sm font-bold text-white shadow-[0_10px_24px_rgba(157,34,77,0.35)] ring-1 ring-[#F472B6]/45 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(157,34,77,0.5)] active:scale-[0.98] whitespace-nowrap"
       >
-        <span className="hidden sm:inline-flex size-5 items-center justify-center rounded-full bg-white/18 text-[#FCE7F3] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+        <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/18 text-[#FCE7F3] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
           <LuArrowUpRight className="w-3 h-3" />
         </span>
-        <span className="sm:hidden">{startShortLabel}</span>
-        <span className="hidden sm:inline">{startFullLabel}</span>
+        <span>{startFullLabel}</span>
       </Link>
 
       {/* Nav Links */}
-      <div className="flex flex-1 items-center justify-around min-w-0 lg:flex-none lg:gap-0.5">
+      <div className="flex flex-1 items-center justify-around gap-0.5 overflow-x-auto no-scrollbar min-w-0 lg:flex-none lg:gap-0.5">
         {links.map((item) => {
           const active = isActivePath(pathname, hash, item);
           return (

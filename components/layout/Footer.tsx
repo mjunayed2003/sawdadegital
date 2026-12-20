@@ -191,11 +191,11 @@ export default function Footer({ language }: FooterProps) {
             {language === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}
           </p>
 
-          <div className="flex items-center gap-5">
-            <Link href="/contact" className="transition-colors hover:text-white">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+            <Link href="/privacy-policy" className="transition-colors hover:text-white">
               {language === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}
             </Link>
-            <Link href="/contact" className="transition-colors hover:text-white">
+            <Link href="/terms-and-conditions" className="transition-colors hover:text-white">
               {language === 'bn' ? 'শর্তাবলী' : 'Terms & Conditions'}
             </Link>
             <ScrollToTopButton />
