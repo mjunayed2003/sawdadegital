@@ -43,7 +43,7 @@ export default function ContactForm({ language }: ContactFormProps) {
             type="text"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
-            placeholder={language === 'bn' ? 'যেমন: তানভীর' : 'John'}
+            placeholder={language === 'bn' ? 'যেমন: খাইরুল' : 'Khairul'}
             className="w-full bg-[#F8FAFC] dark:bg-[#262626] border border-[#FCE7F3] dark:border-white/10 rounded-2xl px-4 py-3.5 text-[#262626] dark:text-white focus:outline-none focus:border-[#9D224D] focus:ring-2 focus:ring-[#9D224D]/20 transition-all text-sm"
           />
         </div>
@@ -55,7 +55,7 @@ export default function ContactForm({ language }: ContactFormProps) {
             type="text"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
-            placeholder={language === 'bn' ? 'যেমন: আহমেদ' : 'Doe'}
+            placeholder={language === 'bn' ? 'যেমন: বাশার' : 'Basar'}
             className="w-full bg-[#F8FAFC] dark:bg-[#262626] border border-[#FCE7F3] dark:border-white/10 rounded-2xl px-4 py-3.5 text-[#262626] dark:text-white focus:outline-none focus:border-[#9D224D] focus:ring-2 focus:ring-[#9D224D]/20 transition-all text-sm"
           />
         </div>
@@ -82,7 +82,7 @@ export default function ContactForm({ language }: ContactFormProps) {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+880 1XXX XXXXXX"
+            placeholder={language === 'bn' ? '+৮৮০ ১৭১২-৩৪৫৬৭৮' : '+880 1712-345678'}
             className="w-full bg-[#F8FAFC] dark:bg-[#262626] border border-[#FCE7F3] dark:border-white/10 rounded-2xl px-4 py-3.5 text-[#262626] dark:text-white focus:outline-none focus:border-[#9D224D] focus:ring-2 focus:ring-[#9D224D]/20 transition-all text-sm"
           />
         </div>

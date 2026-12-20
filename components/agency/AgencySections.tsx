@@ -53,7 +53,7 @@ export function AgencyTeamSection({ language }: { language: Language }) {
           : 'Head of AI Engineering & Software Engineer',
       initials: 'MJ',
       image: '/team-member/MdJunayed.jpg',
-      objectPosition: 'object-[50%_14%]',
+      objectPosition: 'object-center',
       tag: language === 'bn' ? 'ওয়েব ও টেকনোলজি' : 'Web & Technology',
       accentColor: 'from-blue-500 to-indigo-600',
       tagColor: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800/40',

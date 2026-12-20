@@ -20,7 +20,7 @@ const teamMembers = [
     name: 'Md Junayed',
     roleKey: 'roleCoFounder',
     image: '/team-member/MdJunayed.jpg',
-    objectPosition: 'object-[50%_14%]',
+    objectPosition: 'object-center',
     tag: 'AI & Engineering',
     badgeIcon: <FaLaptopCode className="w-3 h-3" />,
   },
