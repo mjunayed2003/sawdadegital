@@ -16,21 +16,21 @@ export default async function ContactPage() {
     <div className="min-h-screen bg-white dark:bg-[#111111] font-sans overflow-x-hidden text-[#262626] dark:text-white transition-colors duration-300">
       <Navbar language={language} />
 
-      <main className="relative pb-32">
+      <main className="relative pb-14 sm:pb-20 md:pb-28">
         <div className="absolute inset-0 top-0 h-[60vh] z-0 opacity-30 pointer-events-none bg-grid-dots" />
 
         {/* Header Section */}
-        <div className="relative z-10 pt-12 sm:pt-20 pb-8 sm:pb-12 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
-          <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-xs font-black tracking-widest mb-5 sm:mb-6 uppercase shadow-sm">
+        <div className="relative z-10 pt-8 sm:pt-14 md:pt-20 pb-6 sm:pb-10 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
+          <div className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#FCE7F3] dark:bg-[#262626] border border-[#334155]/30 dark:border-white/10 text-[#262626] dark:text-white text-[11px] sm:text-xs font-black tracking-widest mb-4 sm:mb-6 uppercase shadow-sm">
             <LuMessageSquare className="w-3.5 h-3.5 mr-2 text-[#9D224D]" />{' '}
             {language === 'bn' ? 'যোগাযোগ করুন' : "LET'S CONNECT"}
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#262626] dark:text-white tracking-tight mb-5 sm:mb-6">
+          <h1 className="text-2xl min-[380px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#262626] dark:text-white tracking-tight leading-tight mb-3 sm:mb-5">
             {language === 'bn'
               ? 'আপনার পরবর্তী প্রজেক্ট শুরু করতে প্রস্তুত?'
               : 'Ready to start your next project?'}
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
             {language === 'bn'
               ? 'আপনার নির্দিষ্ট কোনো প্রজেক্টের পরিকল্পনা থাকুক বা নতুন আইডিয়া নিয়ে পরামর্শ প্রয়োজন হোক—আমাদের অভিজ্ঞ টিম আপনাকে সহায়তা করতে প্রস্তুত।'
               : 'Whether you have a specific project in mind or just want to explore possibilities, our senior team is ready to help you achieve your goals.'}
@@ -38,24 +38,24 @@ export default async function ContactPage() {
         </div>
 
         {/* Main Contact Section */}
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+        <div className="container mx-auto px-3.5 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
+          <div className="flex flex-col lg:flex-row gap-5 sm:gap-8 lg:gap-12">
             {/* Contact Information (SSR) */}
-            <div className="w-full lg:w-5/12 xl:w-1/3 flex flex-col gap-6">
-              <div className="bg-[#111827] rounded-3xl md:rounded-[2rem] p-5 sm:p-8 md:p-10 text-white shadow-2xl relative overflow-hidden border border-white/10">
+            <div className="w-full lg:w-5/12 xl:w-1/3 flex flex-col gap-4 sm:gap-6">
+              <div className="bg-[#111827] rounded-2xl sm:rounded-3xl md:rounded-[2rem] p-5 sm:p-8 md:p-10 text-white shadow-2xl relative overflow-hidden border border-white/10">
                 <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-[#9D224D] rounded-full blur-[80px] opacity-20 pointer-events-none" />
 
-                <h2 className="text-2xl font-bold mb-8 text-white">
+                <h2 className="text-xl sm:text-2xl font-bold mb-5 sm:mb-8 text-white">
                   {language === 'bn' ? 'যোগাযোগের তথ্য' : 'Contact Information'}
                 </h2>
 
-                <div className="space-y-8">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
-                      <FaPhoneAlt className="text-lg" />
+                <div className="space-y-5 sm:space-y-7">
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
+                      <FaPhoneAlt className="text-base sm:text-lg" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
+                      <p className="text-[11px] sm:text-xs text-gray-400 font-bold uppercase tracking-wider mb-0.5 sm:mb-1">
                         {language === 'bn' ? 'ফোন করুন' : 'Call Us'}
                       </p>
                       <a
@@ -67,24 +67,24 @@ export default async function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
-                      <FaEnvelope className="text-lg" />
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
+                      <FaEnvelope className="text-base sm:text-lg" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
+                      <p className="text-[11px] sm:text-xs text-gray-400 font-bold uppercase tracking-wider mb-0.5 sm:mb-1">
                         {language === 'bn' ? 'ইমেইল পাঠান' : 'Email Us'}
                       </p>
                       <ProtectedEmail className="text-sm sm:text-base md:text-lg font-bold hover:text-[#9D224D] transition-colors break-all" />
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
-                      <FaMapMarkerAlt className="text-lg" />
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#9D224D]/20 flex items-center justify-center flex-shrink-0 text-[#9D224D] border border-[#9D224D]/30">
+                      <FaMapMarkerAlt className="text-base sm:text-lg" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
+                      <p className="text-[11px] sm:text-xs text-gray-400 font-bold uppercase tracking-wider mb-0.5 sm:mb-1">
                         {language === 'bn' ? 'অফিস ঠিকানা' : 'Visit Us'}
                       </p>
                       <a
@@ -99,13 +99,13 @@ export default async function ContactPage() {
                   </div>
                 </div>
 
-                <hr className="border-white/10 my-8" />
+                <hr className="border-white/10 my-6 sm:my-8" />
 
                 <div>
-                  <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-4">
+                  <p className="text-[11px] sm:text-xs text-gray-400 font-bold uppercase tracking-wider mb-3 sm:mb-4">
                     {language === 'bn' ? 'সোশ্যাল মিডিয়ায় যুক্ত থাকুন' : 'Follow Us'}
                   </p>
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap gap-2.5 sm:gap-3">
                     <a
                       href="https://www.facebook.com/share/194KjGcPox/?mibextid=wwXIfr"
                       target="_blank"
@@ -150,14 +150,14 @@ export default async function ContactPage() {
                 href="https://wa.me/8801316464075"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="bg-emerald-50 dark:bg-emerald-950/40 rounded-3xl p-6 border border-emerald-200 dark:border-emerald-800/60 shadow-sm flex items-center justify-between cursor-pointer group hover:shadow-md transition-all duration-300"
+                className="bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-emerald-200 dark:border-emerald-800/60 shadow-sm flex items-center justify-between cursor-pointer group hover:shadow-md transition-all duration-300"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-110 transition-transform duration-300">
+                <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-500 flex items-center justify-center text-white text-xl sm:text-2xl shadow-md shrink-0 group-hover:scale-110 transition-transform duration-300">
                     <FaWhatsapp />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-[#262626] dark:text-white">
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-[#262626] dark:text-white truncate">
                       {language === 'bn' ? 'হোয়াটসঅ্যাপে সরাসরি চ্যাট' : 'Chat on WhatsApp'}
                     </h3>
                     <p className="text-xs text-emerald-700 dark:text-emerald-400 font-bold">
@@ -170,11 +170,11 @@ export default async function ContactPage() {
 
             {/* Contact Form Client Island */}
             <div className="w-full lg:w-7/12 xl:w-2/3">
-              <div className="bg-white dark:bg-[#1a1a1a] rounded-3xl md:rounded-[2.5rem] p-5 sm:p-8 md:p-12 shadow-xl border border-[#FCE7F3] dark:border-white/10 relative">
-                <h2 className="text-2xl md:text-3xl font-black text-[#262626] dark:text-white mb-2">
+              <div className="bg-white dark:bg-[#1a1a1a] rounded-2xl sm:rounded-3xl md:rounded-[2.5rem] p-5 sm:p-8 md:p-12 shadow-xl border border-[#FCE7F3] dark:border-white/10 relative">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-[#262626] dark:text-white mb-1.5 sm:mb-2">
                   {language === 'bn' ? 'আমাদের একটি মেসেজ পাঠান' : 'Send us a message'}
                 </h2>
-                <p className="text-gray-500 dark:text-gray-400 mb-8 text-sm md:text-base">
+                <p className="text-gray-500 dark:text-gray-400 mb-6 sm:mb-8 text-xs sm:text-sm md:text-base">
                   {language === 'bn'
                     ? 'নিচের ফর্মটি পূরণ করুন, আমাদের টিম ২৪ ঘণ্টার মধ্যে আপনার সাথে যোগাযোগ করবে।'
                     : 'Fill out the form below and our leadership team will get back to you within 24 hours.'}
@@ -186,7 +186,7 @@ export default async function ContactPage() {
           </div>
 
           {/* Office Location & Embedded Google Map */}
-          <div className="mt-10 sm:mt-14 bg-white dark:bg-[#1a1a1a] rounded-3xl md:rounded-[2.5rem] p-5 sm:p-8 shadow-xl border border-[#FCE7F3] dark:border-white/10">
+          <div className="mt-6 sm:mt-10 md:mt-14 bg-white dark:bg-[#1a1a1a] rounded-2xl sm:rounded-3xl md:rounded-[2.5rem] p-4 sm:p-8 shadow-xl border border-[#FCE7F3] dark:border-white/10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 sm:mb-6">
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-11 h-11 rounded-2xl bg-[#9D224D]/10 text-[#9D224D] flex items-center justify-center shrink-0">
