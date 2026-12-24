@@ -178,8 +178,8 @@ const organizationSchema = {
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 25.7787401,
-        longitude: 88.907845,
+        latitude: 25.778779,
+        longitude: 88.9080049,
       },
       sameAs: [
         "https://www.facebook.com/share/194KjGcPox/?mibextid=wwXIfr",

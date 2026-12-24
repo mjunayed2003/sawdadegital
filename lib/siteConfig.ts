@@ -9,8 +9,8 @@ export const SITE_LOCATION = {
   region: 'Rangpur Division',
   country: 'BD',
   plusCode: 'QWH5+G42, Saidpur, Bangladesh',
-  latitude: 25.7787401,
-  longitude: 88.907845,
+  latitude: 25.778779,
+  longitude: 88.9080049,
   mapsUrl:
     'https://www.google.com/maps?cid=5969764642330584207',
   mapsEmbedUrl:
